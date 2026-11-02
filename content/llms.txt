@@ -1,0 +1,34 @@
+# BB84 Documentation
+
+> Documentation for BB84
+
+## Guides: Getting Started
+- [Welcome to BB84](https://docs.bb84.sh/docs/getting-started.md)
+- [Technology](https://docs.bb84.sh/docs/check.md)
+- [Hardware](https://docs.bb84.sh/docs/hardware.md)
+- [Roadmap](https://docs.bb84.sh/docs/roadmap.md)
+- [Tokenomics](https://docs.bb84.sh/docs/tokenomics.md)
+- [Developers](https://docs.bb84.sh/docs/developers.md)
+
+## Guides: PRODUCTS
+- [Quantum Gateway](https://docs.bb84.sh/docs/quantum-gateway.md)
+- [bb84 Wallet](https://docs.bb84.sh/docs/bb84-wallet.md)
+- [bb84 Vault](https://docs.bb84.sh/docs/bb84-vault.md)
+- [Quantum ID](https://docs.bb84.sh/docs/quantum-id.md)
+  - [Mint a Quantum ID](https://docs.bb84.sh/docs/mint-a-quantum-id.md)
+  - [Falcon key and activation](https://docs.bb84.sh/docs/falcon-key-and-activation.md)
+  - [Falcon wallets](https://docs.bb84.sh/docs/falcon-wallets.md)
+  - [Send, receive and look up](https://docs.bb84.sh/docs/send-receive-and-look-up.md)
+  - [Manage your Falcon key](https://docs.bb84.sh/docs/manage-your-falcon-key.md)
+  - [Renew, sell and transfer](https://docs.bb84.sh/docs/renew-sell-and-transfer.md)
+  - [How Falcon-512 works](https://docs.bb84.sh/docs/how-falcon-512-works.md)
+  - [Contracts and addresses](https://docs.bb84.sh/docs/contracts-and-addresses.md)
+- [bb84 RNG](https://docs.bb84.sh/docs/bb84-rng.md)
+- [solana-qsim](https://docs.bb84.sh/docs/solana-qsim.md)
+- [bb84 Multisig](https://docs.bb84.sh/docs/bb84-multisig.md)
+- [bb84 Messages](https://docs.bb84.sh/docs/bb84-messages.md)
+- [bb84 Lab](https://docs.bb84.sh/docs/bb84-lab.md)
+
+## Guides: MISC
+- [Terms and Conditions](https://docs.bb84.sh/docs/terms-and-conditions.md)
+- [Privacy Policy](https://docs.bb84.sh/docs/privacy-policy.md)
