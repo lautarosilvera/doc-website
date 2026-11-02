@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-10-28T21:14:53.000Z
 agentTools:
-  projectIndex: https://docs.bb84.sh/llms.txt
+  projectIndex: https://docs.bb84.live/llms.txt
 ---
 
 # bb84 Lab

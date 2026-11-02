@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-10-28T21:08:23.000Z
 agentTools:
-  projectIndex: https://docs.bb84.sh/llms.txt
+  projectIndex: https://docs.bb84.live/llms.txt
 ---
 
 # Developers
@@ -47,7 +47,7 @@ const msg = await bb.kem.encrypt(recipientPubKey, "hello");
 CLI (planned):
 
 ```bash
-curl bb84.sh | sh
+curl bb84.live | sh
 ```
 
 ## Solana programs: four programs, live on devnet
@@ -81,7 +81,7 @@ IDLs: {{IDL_URL}}
 
 ## Open source: solana-qsim
 
-The on-chain circuit simulator is public: fixed-point state vector, gate encoding, scoring and the qsim program. <https://github.com/bb84sh/solana-qsim>
+The on-chain circuit simulator is public: fixed-point state vector, gate encoding, scoring and the qsim program. <https://github.com/bb84-live/solana-qsim>
 
 > An on-chain simulator is a quantum circuit simulator, not quantum computing on Solana. We label it that way everywhere.
 

@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-10-28T21:13:42.000Z
 agentTools:
-  projectIndex: https://docs.bb84.sh/llms.txt
+  projectIndex: https://docs.bb84.live/llms.txt
 ---
 
 # solana-qsim
@@ -67,7 +67,7 @@ Larger circuits keep the state in an account and spread gates over many transact
 | ------- | ----------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------- |
 | `qsim`  | `simulate`, `simulate_receipt`, `init_state`, `apply`, `apply_range`, `score` | `6sHufVFfaMwxPuDKxBuV8qZqNot8bJNgtFKhZKXHdhSw` | `{{MAINNET_QSIM_ADDRESS}}` |
 
-Source: <https://github.com/bb84sh/solana-qsim>
+Source: <https://github.com/bb84-live/solana-qsim>
 
 ## Related
 

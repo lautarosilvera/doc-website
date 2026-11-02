@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-11-02T07:49:15.000Z
 agentTools:
-  projectIndex: https://docs.bb84.sh/llms.txt
+  projectIndex: https://docs.bb84.live/llms.txt
 ---
 
 # Falcon key and activation

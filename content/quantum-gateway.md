@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-10-28T21:11:00.000Z
 agentTools:
-  projectIndex: https://docs.bb84.sh/llms.txt
+  projectIndex: https://docs.bb84.live/llms.txt
 ---
 
 # Quantum Gateway
@@ -73,7 +73,7 @@ The Gateway builds on bb84's on-chain circuit simulator and QPU job receipts, bo
 
 ## Hardware: 12 QPUs to choose from
 
-Superconducting and trapped-ion processors through IBM Quantum and Amazon Braket. On-chain checking covers up to 11 qubits in one transaction, and up to 20 across transactions. See [Hardware](../hardware.md) and the explorer at <https://explorer.bb84.sh>.
+Superconducting and trapped-ion processors through IBM Quantum and Amazon Braket. On-chain checking covers up to 11 qubits in one transaction, and up to 20 across transactions. See [Hardware](../hardware.md) and the explorer at <https://explorer.bb84.live>.
 
 ## Related
 

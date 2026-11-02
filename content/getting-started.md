@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-10-28T21:10:00.000Z
 agentTools:
-  projectIndex: https://docs.bb84.sh/llms.txt
+  projectIndex: https://docs.bb84.live/llms.txt
 ---
 
 # Welcome to BB84
@@ -55,6 +55,6 @@ Today's wallet signatures were never designed for quantum attackers, and blockch
 
 ## bb84 explorer
 
-Every quantum job, on-chain. Browse QPU job receipts, randomness and on-chain checks on Solana at **<https://explorer.bb84.sh>**.
+Every quantum job, on-chain. Browse QPU job receipts, randomness and on-chain checks on Solana at **<https://explorer.bb84.live>**.
 
 ![](/images/e2ebaa0dbd8ddc8b853f333e42ec48b006562b428c004c61c06668e0e65dfb62-image_-_2026-10-28T165540.205.png)

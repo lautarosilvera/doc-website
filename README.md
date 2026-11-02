@@ -1,6 +1,6 @@
 # bb84 docs
 
-Source recovered from [docs.bb84.sh](https://docs.bb84.sh/docs/getting-started). That host is ReadMe, not a Git repository, so there was nothing to fork. Every published page was saved as markdown.
+Live at [docs.bb84.live](https://docs.bb84.live/#/getting-started). Pages are markdown in `content/`.
 
 | Path | What it is |
 | --- | --- |

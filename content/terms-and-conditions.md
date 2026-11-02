@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-11-02T02:46:56.000Z
 agentTools:
-  projectIndex: https://docs.bb84.sh/llms.txt
+  projectIndex: https://docs.bb84.live/llms.txt
 ---
 
 # Terms and Conditions
@@ -14,7 +14,7 @@ agentTools:
 
 Please read these Terms and Conditions ("Terms") carefully before using bb84 ("bb84", "we", "us", or "our"). The services covered are listed in section 2 ("Services"). By accessing or using any part of the Services, you ("User", "you", "your") agree to be bound by these Terms. The ways you use them include:
 
-* visiting bb84.sh or its subdomains;
+* visiting bb84.live or its subdomains;
 * registering, renewing, buying, selling or using a `.quantum` or `.pqc` name;
 * creating or using a Falcon-512 key, a name wallet or a Quantum Vault;
 * using the bb84 relayer, explorer or software.
@@ -219,7 +219,7 @@ They have been tested but may contain bugs or vulnerabilities that cause the los
 
 10.1. **What it is.** $BB84 is the token of the bb84 ecosystem: a Token-2022 token on Solana with a fixed supply of 1 billion, intended for use across bb84's products.
 
-Its allocation, vesting, liquidity lock and launch plan are published on our [Tokenomics page](https://bb84.sh/tokenomics). They may change before launch; the page in force at the time governs.
+Its allocation, vesting, liquidity lock and launch plan are published on our [Tokenomics page](https://bb84.live/tokenomics). They may change before launch; the page in force at the time governs.
 
 10.2. **Presale and launch platforms.** The presale runs on the Solrocket launchpad, and the launch on Raydium. Liquidity and vesting locks use Streamflow. These platforms are operated by third parties under their own terms. We are not responsible for their operation, availability, fees or security.
 
@@ -240,7 +240,7 @@ We make **no promise** that the token will have value, liquidity, a listing on a
 
 10.6. **No refunds.** Presale purchases and token transactions are final and non-refundable, except where we expressly state otherwise or where the law requires.
 
-10.7. **Fake tokens and scams.** Only token and contract addresses announced on our official channels ([bb84.sh](https://bb84.sh) and [x.com/bb84sh](https://x.com/bb84sh)) are ours. We will never ask for your private keys or seed phrase.
+10.7. **Fake tokens and scams.** Only token and contract addresses announced on our official channels ([bb84.live](https://bb84.live), [x.com/bb84live](https://x.com/bb84live) and [t.me/bb84live](https://t.me/bb84live)) are ours. We will never ask for your private keys or seed phrase.
 
 ***
 
@@ -341,10 +341,10 @@ You agree to indemnify, defend and hold harmless bb84 and its founders, contribu
 
 19.2. Our failure to enforce any provision of these Terms shall not be deemed a waiver of that provision.
 
-19.3. These Terms, together with the [Privacy Policy](https://docs.bb84.sh/docs/privacy-policy), constitute the entire agreement between you and bb84 regarding your use of the Services.
+19.3. These Terms, together with the [Privacy Policy](https://docs.bb84.live/#/privacy-policy), constitute the entire agreement between you and bb84 regarding your use of the Services.
 
 ***
 
 ### Contact
 
-For questions about these Terms, reach out to us on [X](https://x.com/bb84sh). Official channels: [bb84.sh](https://bb84.sh) and [x.com/bb84sh](https://x.com/bb84sh).
+For questions about these Terms, reach out to us on [X](https://x.com/bb84live). Official channels: [bb84.live](https://bb84.live), [x.com/bb84live](https://x.com/bb84live) and [t.me/bb84live](https://t.me/bb84live).

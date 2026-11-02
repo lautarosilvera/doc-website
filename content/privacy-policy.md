@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-11-02T01:03:06.000Z
 agentTools:
-  projectIndex: https://docs.bb84.sh/llms.txt
+  projectIndex: https://docs.bb84.live/llms.txt
 ---
 
 # Privacy Policy
@@ -14,7 +14,7 @@ agentTools:
 
 This Privacy Policy explains how bb84 ("bb84", "we", "us", or "our") collects, uses, stores and protects information when you use the bb84 services ("Services"). The Services are:
 
-* bb84.sh and its subdomains;
+* bb84.live and its subdomains;
 * Quantum ID: the .Quantum Domains (`.quantum`) and `.pqc` name applications;
 * bb84 Wallet and bb84 Vault (the Quantum Vault);
 * bb84 RNG, solana-qsim and bb84 proof receipts;
@@ -215,4 +215,4 @@ We may update this Privacy Policy at any time. Changes take effect when the upda
 
 ### 10. Contact
 
-For privacy questions or data requests, reach out to us on [X](https://x.com/bb84sh). See also our [Terms and Conditions](https://docs.bb84.sh/docs/tcs).
+For privacy questions or data requests, reach out to us on [X](https://x.com/bb84live). See also our [Terms and Conditions](https://docs.bb84.live/#/terms-and-conditions).

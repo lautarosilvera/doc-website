@@ -41,11 +41,11 @@ export const pages = [
   {
     section: "Socials",
     items: [
-      { title: "Twitter", href: "https://x.com/bb84sh", external: true, iconClass: "fa-brands fa-x-twitter" },
-      { title: "Discord", href: "https://discord.com/", external: true, iconClass: "fa-brands fa-discord" },
-      { title: "Github", href: "https://github.com/bb84sh", external: true, iconClass: "fa-brands fa-github" },
-      { title: "Web", href: "https://www.bb84.sh/", external: true, iconClass: "fa-solid fa-globe" },
-      { title: "Qexplorer", href: "https://explorer.bb84.sh/", external: true, iconClass: "fa-solid fa-magnifying-glass" },
+      { title: "X", href: "https://x.com/bb84live", external: true, iconClass: "fa-brands fa-x-twitter" },
+      { title: "Telegram", href: "https://t.me/bb84live", external: true, iconClass: "fa-brands fa-telegram" },
+      { title: "Github", href: "https://github.com/bb84-live", external: true, iconClass: "fa-brands fa-github" },
+      { title: "Web", href: "https://bb84.live/", external: true, iconClass: "fa-solid fa-globe" },
+      { title: "Qexplorer", href: "https://explorer.bb84.live/", external: true, iconClass: "fa-solid fa-magnifying-glass" },
       { title: "Quantum Lab", href: "https://lab.bb84.sh/", external: true, iconClass: "fa-solid fa-flask" },
     ],
   },
