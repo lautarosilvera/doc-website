@@ -86,27 +86,32 @@ function renderShell(active) {
 
   app.innerHTML = `<div class="shell">
     <header class="top">
-      <a class="brand" href="#/getting-started" aria-label="bb84 docs"><img src="/bb84-logo-96.png" alt="" /></a>
-      <a class="guides" href="#/getting-started">${icon("book")}<span>Guides</span></a>
-      <div class="top-actions">
-        <button class="search-btn" type="button">${icon("search")}<span>Search</span><kbd>CTRL-K</kbd></button>
+      <div class="band top-band">
+        <a class="brand" href="#/getting-started" aria-label="bb84 docs"><img src="/bb84-logo-96.png" alt="" /></a>
+        <a class="guides" href="#/getting-started">${icon("book")}<span>Guides</span></a>
+        <div class="top-actions">
+          <button class="search-btn" type="button">${icon("search")}<span>Search</span><kbd>CTRL-K</kbd></button>
+          <a class="login" href="https://docs.bb84.sh/login?redirect_uri=/docs/getting-started">Log In</a>
+        </div>
       </div>
     </header>
-    <div class="body">
+    <div class="band body">
       <aside class="side">${nav}</aside>
-      <main class="center">
-        <article id="doc" class="doc">
-          <header class="page-head">
-            <p class="eyebrow">${page?.section || ""}</p>
-            <h1>${page?.title || ""}</h1>
-          </header>
-          <div class="markdown"><p class="muted">Loading…</p></div>
-        </article>
-      </main>
-      <aside class="rail">
-        <button class="copy" type="button">${icon("copy")}<span>Copy Page</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-        <nav class="toc" aria-label="On this page"></nav>
-      </aside>
+      <div class="stage">
+        <main class="center">
+          <article id="doc" class="doc">
+            <header class="page-head">
+              <p class="eyebrow">${page?.section || ""}</p>
+              <h1>${page?.title || ""}</h1>
+            </header>
+            <div class="markdown"><p class="muted">Loading…</p></div>
+          </article>
+        </main>
+        <aside class="rail">
+          <button class="copy" type="button">${icon("copy")}<span>Copy Page</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+          <nav class="toc" aria-label="On this page"></nav>
+        </aside>
+      </div>
     </div>
     <div class="search-modal" hidden>
       <div class="search-panel">
