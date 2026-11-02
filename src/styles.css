@@ -83,8 +83,11 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
   top: 57px;
   height: calc(100vh - 57px);
   overflow: auto;
-  padding: 14px 14px 40px 10px;
+  padding: 18px 18px 48px 14px;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  scrollbar-width: none;
 }
+.side::-webkit-scrollbar { display: none; }
 .nav-group { margin-bottom: 8px; }
 .nav-group h2 {
   margin: 14px 10px 6px;
@@ -110,7 +113,15 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 }
 .side-link:hover, .side-children a:hover { background: rgba(0, 0, 0, 0.035); }
 .side-link.active, .side-children a.active { color: var(--blue); background: transparent; }
-.emoji { width: 18px; text-align: center; flex: none; }
+.emoji, .side-link > i, .side-children i {
+  width: 18px;
+  flex: none;
+  text-align: center;
+  font-size: 14px;
+  color: #7d828e;
+}
+.side-link.active > i, .side-children a.active i { color: var(--blue); }
+.emoji { font-size: 15px; line-height: 1; }
 .side-children { display: none; }
 .side-children.open { display: block; }
 .side-children a { padding-left: 28px; }
@@ -131,25 +142,31 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 .side-link.external svg:last-child { margin-left: auto; width: 13px; height: 13px; color: #9aa0ab; }
 .side-link.external svg:first-child { width: 15px; height: 15px; }
 
-.center { padding: 34px 24px 96px; }
+.center { padding: 0 48px 96px 61px; }
 .doc { width: min(699px, 100%); }
+.page-head {
+  margin: 0;
+  padding: 32px 0 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.markdown { padding-top: 32px; }
 .eyebrow {
   margin: 0 0 8px;
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .doc h1, .doc h2, .doc h3 {
   font-family: Fraunces, Georgia, "Times New Roman", serif;
   font-weight: 600;
   color: var(--ink);
-  letter-spacing: -0.02em;
 }
-.doc h1 { margin: 0 0 18px; font-size: 39px; line-height: 1.28; }
-.doc h1 ~ h1 { margin-top: 28px; font-size: 28px; line-height: 1.3; }
-.doc h2 { margin: 42px 0 10px; font-size: 24px; line-height: 1.25; }
+.page-head h1 { margin: 0; font-size: 39px; line-height: 50px; }
+.markdown h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.3; }
+.doc h2 { margin: 42px 0 10px; font-size: 24px; line-height: 30px; }
 .doc h3 { margin: 28px 0 8px; font-size: 20px; line-height: 1.3; }
 .doc p, .doc li { font-size: 16px; line-height: 24px; }
 .doc p { margin: 0 0 20px; }
@@ -212,36 +229,30 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
   align-items: center;
   gap: 8px;
   height: 32px;
-  margin-bottom: 16px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
+  margin-bottom: 18px;
+  padding: 0 8px 0 10px;
+  border: 1px solid #e7e4db;
   border-radius: 8px;
-  background: #fff;
+  background: transparent;
   color: var(--muted);
   cursor: pointer;
 }
+.copy .fa-chevron-down { width: auto; font-size: 10px; }
+.toc { border-left: 1px solid #e4e1d8; }
 .toc a {
-  position: relative;
   display: block;
-  margin: 2px 0;
-  padding: 3px 0 3px 16px;
+  margin: 0;
+  padding: 5px 0 5px 14px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.45;
   text-decoration: none;
 }
-.toc a::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.72em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #c8c6be;
+.toc a.active {
+  color: var(--ink);
+  font-weight: 650;
+  box-shadow: inset 2px 0 0 var(--blue);
 }
-.toc a.toc-h1 { color: var(--ink); font-weight: 600; }
-.toc a.toc-h1::before { background: var(--blue); }
 
 .search-modal {
   position: fixed;

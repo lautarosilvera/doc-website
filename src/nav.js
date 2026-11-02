@@ -6,8 +6,8 @@ export const pages = [
       { slug: "check", title: "Technology", icon: "💻" },
       { slug: "hardware", title: "Hardware", icon: "⚙️" },
       { slug: "roadmap", title: "Roadmap", icon: "📌" },
-      { slug: "tokenomics", title: "Tokenomics" },
-      { slug: "developers", title: "Developers" },
+      { slug: "tokenomics", title: "Tokenomics", iconClass: "fa-solid fa-chart-pie" },
+      { slug: "developers", title: "Developers", iconClass: "fa-solid fa-code" },
     ],
   },
   {
@@ -41,12 +41,12 @@ export const pages = [
   {
     section: "Socials",
     items: [
-      { title: "Twitter", href: "https://x.com/bb84sh", external: true },
-      { title: "Discord", href: "https://discord.com/", external: true },
-      { title: "Github", href: "https://github.com/bb84sh", external: true },
-      { title: "Web", href: "https://www.bb84.sh/", external: true },
-      { title: "Qexplorer", href: "https://explorer.bb84.sh/", external: true },
-      { title: "Quantum Lab", href: "https://lab.bb84.sh/", external: true },
+      { title: "Twitter", href: "https://x.com/bb84sh", external: true, iconClass: "fa-brands fa-x-twitter" },
+      { title: "Discord", href: "https://discord.com/", external: true, iconClass: "fa-brands fa-discord" },
+      { title: "Github", href: "https://github.com/bb84sh", external: true, iconClass: "fa-brands fa-github" },
+      { title: "Web", href: "https://www.bb84.sh/", external: true, iconClass: "fa-solid fa-globe" },
+      { title: "Qexplorer", href: "https://explorer.bb84.sh/", external: true, iconClass: "fa-solid fa-magnifying-glass" },
+      { title: "Quantum Lab", href: "https://lab.bb84.sh/", external: true, iconClass: "fa-solid fa-flask" },
     ],
   },
   {

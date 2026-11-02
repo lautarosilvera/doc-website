@@ -48,16 +48,10 @@ function icon(name) {
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ""}</svg>`;
 }
 
-function socialIcon(title) {
-  const key = {
-    Twitter: "twitter",
-    Discord: "discord",
-    Github: "github",
-    Web: "web",
-    Qexplorer: "explorer",
-    "Quantum Lab": "lab",
-  }[title];
-  return key ? icon(key) : "";
+function itemIcon(item) {
+  if (item.iconClass) return `<i class="${item.iconClass}" aria-hidden="true"></i>`;
+  if (item.icon) return `<span class="emoji">${item.icon}</span>`;
+  return `<span class="emoji"></span>`;
 }
 
 function renderShell(active) {
@@ -67,7 +61,7 @@ function renderShell(active) {
       const links = group.items
         .map((item) => {
           if (item.external) {
-            return `<a class="side-link external" href="${item.href}" target="_blank" rel="noreferrer">${socialIcon(item.title)}<span>${item.title}</span>${icon("out")}</a>`;
+            return `<a class="side-link external" href="${item.href}" target="_blank" rel="noreferrer">${itemIcon(item)}<span>${item.title}</span>${icon("out")}</a>`;
           }
           const kids = item.children || [];
           const open = kids.some(([slug]) => slug === active) || item.slug === active;
@@ -80,7 +74,7 @@ function renderShell(active) {
                 .join("")}</div>`
             : "";
           return `<div class="side-item">
-            <a class="side-link ${item.slug === active ? "active" : ""}" href="#/${item.slug}">${item.icon ? `<span class="emoji">${item.icon}</span>` : `<span class="emoji"></span>`}<span>${item.title}</span></a>
+            <a class="side-link ${item.slug === active ? "active" : ""}" href="#/${item.slug}">${itemIcon(item)}<span>${item.title}</span></a>
             ${kids.length ? `<button class="chevron ${open ? "open" : ""}" type="button" aria-label="Toggle ${item.title}">›</button>` : ""}
             ${childHtml}
           </div>`;
@@ -103,12 +97,15 @@ function renderShell(active) {
       <aside class="side">${nav}</aside>
       <main class="center">
         <article id="doc" class="doc">
-          <p class="eyebrow">${page?.section || ""}</p>
-          <p class="muted">Loading…</p>
+          <header class="page-head">
+            <p class="eyebrow">${page?.section || ""}</p>
+            <h1>${page?.title || ""}</h1>
+          </header>
+          <div class="markdown"><p class="muted">Loading…</p></div>
         </article>
       </main>
       <aside class="rail">
-        <button class="copy" type="button">${icon("copy")}<span>Copy Page</span></button>
+        <button class="copy" type="button">${icon("copy")}<span>Copy Page</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
         <nav class="toc" aria-label="On this page"></nav>
       </aside>
     </div>
@@ -167,16 +164,15 @@ function renderShell(active) {
   document.querySelector(".side a.active")?.scrollIntoView({ block: "nearest" });
 }
 
-function buildToc(doc, title) {
+function buildToc(doc) {
   const toc = document.querySelector(".toc");
-  const headings = [...doc.querySelectorAll("h1, h2")].filter((heading, index) => {
-    return !(index === 0 && heading.textContent.trim() === title);
-  });
+  const headings = [...doc.querySelectorAll("h1, h2")];
   toc.innerHTML = headings
-    .map((heading) => {
+    .map((heading, index) => {
       const id = headingId(heading.textContent);
       heading.id = id;
-      return `<a class="${heading.tagName === "H1" ? "toc-h1" : ""}" href="#/${slugFromHash()}#${id}">${heading.textContent}</a>`;
+      const current = index === 0 ? "active" : "";
+      return `<a class="${current}" href="#/${slugFromHash()}#${id}">${heading.textContent}</a>`;
     })
     .join("");
 }
@@ -193,15 +189,17 @@ async function show(slug) {
   document.title = `${page.title} | BB84`;
   renderShell(page.slug);
   const load = files[`../content/${page.slug}.md`];
-  const doc = document.querySelector("#doc");
+  const doc = document.querySelector(".markdown");
   if (!load) {
     doc.innerHTML = `<p>Missing page ${page.slug}.</p>`;
     return;
   }
   markdownSource = stripFrontMatter(await load());
-  doc.innerHTML = `<p class="eyebrow">${page.section}</p>${marked.parse(markdownSource)}`;
+  doc.innerHTML = marked.parse(markdownSource);
+  const firstHeading = doc.querySelector("h1");
+  if (firstHeading && firstHeading.textContent.trim() === page.title) firstHeading.remove();
   rewriteLinks(doc);
-  buildToc(doc, page.title);
+  buildToc(doc);
   const jump = location.hash.split("#")[2];
   if (jump) document.getElementById(jump)?.scrollIntoView();
   else window.scrollTo(0, 0);
