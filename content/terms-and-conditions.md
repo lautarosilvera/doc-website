@@ -240,7 +240,7 @@ We make **no promise** that the token will have value, liquidity, a listing on a
 
 10.6. **No refunds.** Presale purchases and token transactions are final and non-refundable, except where we expressly state otherwise or where the law requires.
 
-10.7. **Fake tokens and scams.** Only token and contract addresses announced on our official channels ([bb84.live](https://bb84.live), [x.com/bb84live](https://x.com/bb84live) and [t.me/bb84live](https://t.me/bb84live)) are ours. We will never ask for your private keys or seed phrase.
+10.7. **Fake tokens and scams.** Only token and contract addresses announced on our official channels ([bb84.live](https://bb84.live), [x.com/pro_bb84](https://x.com/pro_bb84) and [t.me/bb84live](https://t.me/bb84live)) are ours. We will never ask for your private keys or seed phrase.
 
 ***
 
@@ -347,4 +347,4 @@ You agree to indemnify, defend and hold harmless bb84 and its founders, contribu
 
 ### Contact
 
-For questions about these Terms, reach out to us on [X](https://x.com/bb84live). Official channels: [bb84.live](https://bb84.live), [x.com/bb84live](https://x.com/bb84live) and [t.me/bb84live](https://t.me/bb84live).
+For questions about these Terms, reach out to us on [X](https://x.com/pro_bb84). Official channels: [bb84.live](https://bb84.live), [x.com/pro_bb84](https://x.com/pro_bb84) and [t.me/bb84live](https://t.me/bb84live).

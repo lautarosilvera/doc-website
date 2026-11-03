@@ -215,4 +215,4 @@ We may update this Privacy Policy at any time. Changes take effect when the upda
 
 ### 10. Contact
 
-For privacy questions or data requests, reach out to us on [X](https://x.com/bb84live). See also our [Terms and Conditions](https://docs.bb84.live/#/terms-and-conditions).
+For privacy questions or data requests, reach out to us on [X](https://x.com/pro_bb84). See also our [Terms and Conditions](https://docs.bb84.live/#/terms-and-conditions).

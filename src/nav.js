@@ -41,7 +41,7 @@ export const pages = [
   {
     section: "Socials",
     items: [
-      { title: "X", href: "https://x.com/bb84live", external: true, iconClass: "fa-brands fa-x-twitter" },
+      { title: "X", href: "https://x.com/pro_bb84", external: true, iconClass: "fa-brands fa-x-twitter" },
       { title: "Telegram", href: "https://t.me/bb84live", external: true, iconClass: "fa-brands fa-telegram" },
       { title: "Github", href: "https://github.com/bb84-live", external: true, iconClass: "fa-brands fa-github" },
       { title: "Web", href: "https://bb84.live/", external: true, iconClass: "fa-solid fa-globe" },
