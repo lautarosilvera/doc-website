@@ -81,7 +81,7 @@ IDLs: {{IDL_URL}}
 
 ## Open source: solana-qsim
 
-The on-chain circuit simulator is public: fixed-point state vector, gate encoding, scoring and the qsim program. <https://github.com/NexQ/solana-qsim>
+The on-chain circuit simulator is public: fixed-point state vector, gate encoding, scoring and the qsim program. <https://github.com/Nexq-Pro/solana-qsim>
 
 > An on-chain simulator is a quantum circuit simulator, not quantum computing on Solana. We label it that way everywhere.
 

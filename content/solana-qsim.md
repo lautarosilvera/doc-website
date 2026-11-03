@@ -67,7 +67,7 @@ Larger circuits keep the state in an account and spread gates over many transact
 | ------- | ----------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------- |
 | `qsim`  | `simulate`, `simulate_receipt`, `init_state`, `apply`, `apply_range`, `score` | `6sHufVFfaMwxPuDKxBuV8qZqNot8bJNgtFKhZKXHdhSw` | `{{MAINNET_QSIM_ADDRESS}}` |
 
-Source: <https://github.com/NexQ/solana-qsim>
+Source: <https://github.com/Nexq-Pro/solana-qsim>
 
 ## Related
 

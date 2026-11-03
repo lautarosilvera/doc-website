@@ -43,7 +43,7 @@ export const pages = [
     items: [
       { title: "X", href: "https://x.com/NexqPro", external: true, iconClass: "fa-brands fa-x-twitter" },
       { title: "Telegram", href: "https://t.me/nexqpro", external: true, iconClass: "fa-brands fa-telegram" },
-      { title: "Github", href: "https://github.com/NexQ", external: true, iconClass: "fa-brands fa-github" },
+      { title: "Github", href: "https://github.com/Nexq-Pro", external: true, iconClass: "fa-brands fa-github" },
       { title: "Web", href: "https://nexq.pro/", external: true, iconClass: "fa-solid fa-globe" },
       { title: "Qexplorer", href: "https://explorer.nexq.pro/", external: true, iconClass: "fa-solid fa-magnifying-glass" },
       { title: "Quantum Lab", href: "https://lab.nexq.pro/", external: true, iconClass: "fa-solid fa-flask" },
