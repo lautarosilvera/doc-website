@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-11-02T07:49:15.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Falcon key and activation
@@ -142,7 +142,7 @@ Activation links a Quantum ID to your Falcon-512 key. Before activation, the ID'
 
         \>
 
-        The signature proves the request comes from your wallet. bb84's seed server checks it, and on mainnet it also checks that your wallet holds a Quantum ID. Then it sends a seed: 1,024 bits of randomness measured on a quantum computer (currently Rigetti's Cepheus-1-108Q, through Amazon Braket). Nobody else ever gets the same seed. A signed request is valid for 5 minutes and works once.
+        The signature proves the request comes from your wallet. nexq's seed server checks it, and on mainnet it also checks that your wallet holds a Quantum ID. Then it sends a seed: 1,024 bits of randomness measured on a quantum computer (currently Rigetti's Cepheus-1-108Q, through Amazon Braket). Nobody else ever gets the same seed. A signed request is valid for 5 minutes and works once.
 
         Your browser then makes the key:
 
@@ -150,7 +150,7 @@ Activation links a Quantum ID to your Falcon-512 key. Before activation, the ID'
         2. It generates your Falcon-512 key pair from that mix, inside the page.
         3. It saves the secret key in this browser. Nothing is uploaded.
 
-        Because of step 1, not even bb84's server, which sent the quantum bits, can work out your key.
+        Because of step 1, not even nexq's server, which sent the quantum bits, can work out your key.
 
         ## Activate your key on Solana
 

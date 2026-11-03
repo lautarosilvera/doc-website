@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-11-02T07:54:16.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # How Falcon-512 works
@@ -51,13 +51,13 @@ Your 897-byte public key is stored once on Solana, when you activate your key. A
 
 A key is only as strong as the randomness it's made from. Quantum IDs take that randomness from a quantum computer:
 
-* bb84 runs jobs on real quantum hardware (currently Rigetti's Cepheus-1-108Q, through Amazon Braket; IBM Quantum is also supported). Measuring qubits produces random bits.
+* nexq runs jobs on real quantum hardware (currently Rigetti's Cepheus-1-108Q, through Amazon Braket; IBM Quantum is also supported). Measuring qubits produces random bits.
 * Each key gets its own 1,024 bits, which are never given to anyone else.
 * Each job is recorded on Solana with a **receipt** (hashes only), so anyone can see that a key's seed came from a recorded quantum-computer job. Your ID's NFT links to that receipt once it's activated.
 
 ### 2. The key is made in your browser
 
-Your browser mixes the quantum bits with 32 random bytes of its own and generates your Falcon-512 key from the mix. bb84 knows the quantum bits it sent you but never sees your browser's bytes, so nobody else can compute your key. The secret key stays in your browser. The page only ever uploads the public key, when you activate it on Solana.
+Your browser mixes the quantum bits with 32 random bytes of its own and generates your Falcon-512 key from the mix. nexq knows the quantum bits it sent you but never sees your browser's bytes, so nobody else can compute your key. The secret key stays in your browser. The page only ever uploads the public key, when you activate it on Solana.
 
 ### 3. Solana checks every Falcon signature
 

@@ -1,25 +1,25 @@
 ---
 updatedAt: 2026-11-02T01:03:06.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Privacy Policy
 
 <br />
 
-### Privacy Policy governing data collection, storage and use across bb84, .Quantum Domains and .pqc names.
+### Privacy Policy governing data collection, storage and use across nexq, .Quantum Domains and .pqc names.
 
 **Last Updated: 2 November 2026**
 
-This Privacy Policy explains how bb84 ("bb84", "we", "us", or "our") collects, uses, stores and protects information when you use the bb84 services ("Services"). The Services are:
+This Privacy Policy explains how nexq ("nexq", "we", "us", or "our") collects, uses, stores and protects information when you use the nexq services ("Services"). The Services are:
 
-* bb84.live and its subdomains;
+* nexq.pro and its subdomains;
 * Quantum ID: the .Quantum Domains (`.quantum`) and `.pqc` name applications;
-* bb84 Wallet and bb84 Vault (the Quantum Vault);
-* bb84 RNG, solana-qsim and bb84 proof receipts;
-* the bb84 relayer and the bb84 Explorer;
-* the $BB84 token presale and distribution;
+* nexq Wallet and nexq Vault (the Quantum Vault);
+* nexq RNG, solana-qsim and nexq proof receipts;
+* the nexq relayer and the nexq Explorer;
+* the $NEXQ token presale and distribution;
 * related software, and products we launch later (section 1.10).
 
 By using the Services, you agree to the practices described in this policy.
@@ -50,7 +50,7 @@ If you download a key backup, that file is saved to your device and is your resp
 
 #### 1.3. Quantum Seed Records (Relayer)
 
-When you create a Falcon key, the bb84 relayer gives your browser one unused chunk of bits measured on a real quantum computer. To make sure no chunk is ever handed out twice, the relayer records:
+When you create a Falcon key, the nexq relayer gives your browser one unused chunk of bits measured on a real quantum computer. To make sure no chunk is ever handed out twice, the relayer records:
 
 * the **public address** that requested it;
 * the chunk number;
@@ -85,9 +85,9 @@ Everything written to the Solana blockchain is **public and permanent by design*
 
 We cannot delete, change or hide on-chain data.
 
-#### 1.8. $BB84 Token Presale and Distribution
+#### 1.8. $NEXQ Token Presale and Distribution
 
-The $BB84 presale runs on the **Solrocket** launchpad, and trading launches on **Raydium**; both are third-party platforms. If you take part, we receive your **public wallet address** and the **amounts** you contributed, through the launchpad or the blockchain. We use them only to distribute tokens (for example the presale airdrop) and to apply vesting.
+The $NEXQ presale runs on the **Solrocket** launchpad, and trading launches on **Raydium**; both are third-party platforms. If you take part, we receive your **public wallet address** and the **amounts** you contributed, through the launchpad or the blockchain. We use them only to distribute tokens (for example the presale airdrop) and to apply vesting.
 
 The launchpad may collect more information under its own privacy policy. Token transactions, balances and vesting schedules (for example on Streamflow) are public on the blockchain.
 
@@ -100,14 +100,14 @@ When you use our open-source code or command-line tools on your own computer, th
 Some products described on our websites are **planned or in design**:
 
 * the **Quantum Gateway**;
-* **bb84 Multisig**, **bb84 Messages** and **bb84 Lab**;
-* the **bb84 SDK**, **scan**, **migrate**, **recovery** and **drop** tools;
+* **nexq Multisig**, **nexq Messages** and **nexq Lab**;
+* the **nexq SDK**, **scan**, **migrate**, **recovery** and **drop** tools;
 * our **EVM** accounts.
 
 They collect no data today. When one launches, we will update this policy before it collects anything new, in particular:
 
 * **Quantum Gateway:** the circuits you submit, and their results, will be sent to the quantum-computer provider you choose (for example Amazon Braket or IBM Quantum). Payments and receipts will be recorded on-chain.
-* **bb84 Messages and drop:** these are designed so that only encrypted data is stored or relayed, and we cannot read your messages or files.
+* **nexq Messages and drop:** these are designed so that only encrypted data is stored or relayed, and we cannot read your messages or files.
 * **EVM:** EVM accounts run on third-party networks such as Daisugi, which have their own policies.
 
 #### 1.11. What We Don't Collect
@@ -121,7 +121,7 @@ We do not use cookies, analytics or advertising trackers. We do not ask for your
 We use the information above to:
 
 * **operate the Services:** read on-chain data, build and relay transactions, pin name metadata and hand out unused seed chunks;
-* **distribute $BB84 tokens:** send presale allocations and apply vesting to the wallet addresses that took part;
+* **distribute $NEXQ tokens:** send presale allocations and apply vesting to the wallet addresses that took part;
 * **protect the Services:** apply rate limits, prevent abuse of the relayer, faucets and RPC proxy, and enforce the Terms;
 * **fix and improve the Services:** debug problems and understand how features are used, using only the information described here;
 * **meet legal obligations** where required.
@@ -134,12 +134,12 @@ Parts of the Services rely on third parties, which process data under their own 
 
 | Provider                                                          | Purpose                                                 | Data involved                                                                                                                                                                                                                                                                                       |
 | ----------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Solana RPC providers** (Alchemy, public Solana RPC endpoints)   | Reading the blockchain and sending transactions         | Public addresses and transactions. The `.quantum` and `.pqc` applications send RPC requests through our server, which does not pass your IP address on. The bb84 Explorer and the Falcon wallet call public Solana RPC endpoints directly from your browser, so those endpoints see your IP address |
+| **Solana RPC providers** (Alchemy, public Solana RPC endpoints)   | Reading the blockchain and sending transactions         | Public addresses and transactions. The `.quantum` and `.pqc` applications send RPC requests through our server, which does not pass your IP address on. The nexq Explorer and the Falcon wallet call public Solana RPC endpoints directly from your browser, so those endpoints see your IP address |
 | **Pinata / IPFS**                                                 | Hosting name artwork and metadata                       | Your name, its artwork and public metadata                                                                                                                                                                                                                                                          |
 | **Wallet providers** (Phantom, Solflare and others)               | Connecting your wallet and signing                      | Governed by your wallet provider                                                                                                                                                                                                                                                                    |
 | **NFT marketplaces and explorers**                                | Displaying and trading names                            | Public on-chain data                                                                                                                                                                                                                                                                                |
 | **Hosting provider**                                              | Serving our websites and APIs                           | Standard web server logs                                                                                                                                                                                                                                                                            |
-| **Solrocket, Raydium, Streamflow**                                | $BB84 presale, trading, and liquidity and vesting locks | Wallet addresses and amounts; governed by each platform's own policy                                                                                                                                                                                                                                |
+| **Solrocket, Raydium, Streamflow**                                | $NEXQ presale, trading, and liquidity and vesting locks | Wallet addresses and amounts; governed by each platform's own policy                                                                                                                                                                                                                                |
 | **Daisugi and other EVM networks** (when our EVM accounts launch) | Running post-quantum EVM accounts                       | Public addresses and transactions on those networks                                                                                                                                                                                                                                                 |
 
 **Quantum computer providers** (Amazon Braket and Rigetti, IBM Quantum) run our circuits. Today **no user data is sent to them**: our quantum jobs contain only circuits and measurement settings. When the Quantum Gateway launches, the circuits you submit through it will be sent to the provider you choose (see section 1.10).
@@ -187,7 +187,7 @@ Depending on your jurisdiction, you may have rights to access, correct, delete o
 
 * **Off-chain records:** to make a request about seed, faucet or presale records linked to your address, contact us (section 10). Records needed to stop a seed chunk from being reused may be kept in a form that no longer identifies you.
 * **Browser data:** you control it. Clearing your browser's site data for our applications deletes it, **including your keys**, so back them up first.
-* **On-chain data:** it cannot be deleted. To keep your activity separate from your identity, consider using a dedicated wallet for bb84.
+* **On-chain data:** it cannot be deleted. To keep your activity separate from your identity, consider using a dedicated wallet for nexq.
 
 ***
 
@@ -215,4 +215,4 @@ We may update this Privacy Policy at any time. Changes take effect when the upda
 
 ### 10. Contact
 
-For privacy questions or data requests, reach out to us on [X](https://x.com/pro_bb84). See also our [Terms and Conditions](https://docs.bb84.live/#/terms-and-conditions).
+For privacy questions or data requests, reach out to us on [X](https://x.com/NexqPro). See also our [Terms and Conditions](https://docs.nexq.pro/#/terms-and-conditions).

@@ -1,10 +1,10 @@
 ---
 updatedAt: 2026-10-28T21:14:10.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
-# bb84 Multisig
+# nexq Multisig
 
 <br />
 
@@ -12,7 +12,7 @@ agentTools:
 
 ## Treasuries that need more than one post-quantum key.
 
-bb84 Multisig is a vault controlled by M of N Falcon-512 keys. Each key is registered once on-chain with its QPU receipt, and a spend needs enough valid Falcon signatures before funds move.
+nexq Multisig is a vault controlled by M of N Falcon-512 keys. Each key is registered once on-chain with its QPU receipt, and a spend needs enough valid Falcon signatures before funds move.
 
 ## How it works: M-of-N post-quantum treasuries
 
@@ -42,4 +42,4 @@ bb84 Multisig is a vault controlled by M of N Falcon-512 keys. Each key is regis
 
 ## Related
 
-[bb84 Vault](vault.md) · [Quantum ID](quantum-id.md) · [All products](README.md)
+[nexq Vault](vault.md) · [Quantum ID](quantum-id.md) · [All products](README.md)

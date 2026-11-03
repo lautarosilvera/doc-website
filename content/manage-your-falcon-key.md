@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-11-02T07:52:10.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Manage your Falcon key
@@ -24,7 +24,7 @@ Your Falcon key lives in the browser where you created it. This guide covers wha
 
 ## Back up your key
 
-**Download key backup**, on the key page or in the account menu (**Back up keys (download)**), saves a file named `bb84-quantum-<account>.json`.
+**Download key backup**, on the key page or in the account menu (**Back up keys (download)**), saves a file named `nexq-quantum-<account>.json`.
 
 ![](/images/a1cff54c78f3b8765027130706f6f62db1043939caaa12dd669a489fb28c9159-key-02-backup-and-public-key.png)
 
@@ -38,11 +38,11 @@ The file doesn't contain your wallet's recovery phrase or private key. Still, an
 
 * Keep it offline, for example on a USB drive or in a password manager.
 * Keep two copies in different places.
-* Never send it to anyone, bb84 included. Nobody can recover a lost key for you.
+* Never send it to anyone, nexq included. Nobody can recover a lost key for you.
 
 ## Use your key on another device or browser
 
-1. Open [id.bb84.live](https://id.bb84.live) there and connect the **same wallet**.
+1. Open [id.nexq.pro](https://id.nexq.pro) there and connect the **same wallet**.
 2. Open the account menu (top right), choose **Import a key file**, and pick your backup. If you haven't connected yet, the mint card has **I have a key file**.
 3. Check the **Falcon key** page: it should show the same fingerprint and say "Your key is active on Solana".
 

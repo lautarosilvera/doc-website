@@ -1,10 +1,10 @@
 ---
 updatedAt: 2026-10-28T21:12:14.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
-# bb84 Vault
+# nexq Vault
 
 #
 
@@ -12,11 +12,11 @@ agentTools:
 
 ## Funds that only a Falcon-512 signature can move.
 
-Falcon-512 is the leading post-quantum signature candidate for Solana. bb84 Vault uses it at the app level, before the protocol supports it: keys are registered on-chain and every withdrawal is checked by a Solana program. No protocol change needed.
+Falcon-512 is the leading post-quantum signature candidate for Solana. nexq Vault uses it at the app level, before the protocol supports it: keys are registered on-chain and every withdrawal is checked by a Solana program. No protocol change needed.
 
 ## How it works: from key to withdrawal
 
-1. **Seed.** A Falcon-512 key is generated from QPU bits mixed with local randomness, so no one else, bb84 included, can compute it.
+1. **Seed.** A Falcon-512 key is generated from QPU bits mixed with local randomness, so no one else, nexq included, can compute it.
 2. **Register.** The 897-byte public key is stored once in the Quantum Proof Table with its QPU receipt and slot, like an address lookup table for keys.
 3. **Fund.** Anyone can send SOL to the vault or the smart wallet, or make the wallet the owner of token accounts.
 4. **Q-Day switch.** The owner turns on Q-Day mode. It's irreversible: from then on the Ed25519 key can't move funds.
@@ -62,4 +62,4 @@ Vault creation fee: {{VAULT_FEE}}
 
 ## Related
 
-The same key also runs a [bb84 Wallet](wallet.md). · [bb84 Multisig](multisig.md) · [All products](README.md)
+The same key also runs a [nexq Wallet](wallet.md). · [nexq Multisig](multisig.md) · [All products](README.md)

@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-10-28T21:13:42.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # solana-qsim
@@ -23,11 +23,11 @@ A Solana program can't trust a quantum computer's result: a relayer just posts s
 * **Fixed-point state vector.** `no_std`, no floats, deterministic. Amplitudes are Q1.30 complex numbers, 8 bytes each; rounding is about 2⁻³⁰, far below QPU noise.
 * **The common OpenQASM gates.** H, X, Y, Z, S, S†, T, T†, √X, RX, RY, RZ, phase and U; CX, CZ, SWAP, controlled phase and Toffoli. Angles are exact fractions of a turn.
 * **Scores QPU counts.** Hellinger fidelity (what Qiskit reports), total variation distance and linear cross-entropy (XEB) against the ideal distribution.
-* **Bound to the receipt.** `simulate_receipt` first checks that the circuit hash and the counts hash equal the bb84 proof receipt's, then scores them.
+* **Bound to the receipt.** `simulate_receipt` first checks that the circuit hash and the counts hash equal the nexq proof receipt's, then scores them.
 
 ## Real QPU: Rigetti GHZ-5, scored on-chain
 
-A five-qubit GHZ circuit, 1,024 shots on Rigetti Cepheus-1-108Q through Amazon Braket. The bb84 proof receipt was recorded, then `simulate_receipt` checked and scored the counts on devnet. Forged "better" counts were rejected on-chain (`ResultMismatch`).
+A five-qubit GHZ circuit, 1,024 shots on Rigetti Cepheus-1-108Q through Amazon Braket. The nexq proof receipt was recorded, then `simulate_receipt` checked and scored the counts on devnet. Forged "better" counts were rejected on-chain (`ResultMismatch`).
 
 | Counts                                | Fidelity | XEB      |
 | ------------------------------------- | -------- | -------- |
@@ -67,8 +67,8 @@ Larger circuits keep the state in an account and spread gates over many transact
 | ------- | ----------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------- |
 | `qsim`  | `simulate`, `simulate_receipt`, `init_state`, `apply`, `apply_range`, `score` | `6sHufVFfaMwxPuDKxBuV8qZqNot8bJNgtFKhZKXHdhSw` | `{{MAINNET_QSIM_ADDRESS}}` |
 
-Source: <https://github.com/bb84-live/solana-qsim>
+Source: <https://github.com/NexQ/solana-qsim>
 
 ## Related
 
-[Quantum Gateway](gateway.md) · [bb84 RNG](rng.md) · [All products](README.md)
+[Quantum Gateway](gateway.md) · [nexq RNG](rng.md) · [All products](README.md)

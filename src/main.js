@@ -87,11 +87,11 @@ function renderShell(active) {
   app.innerHTML = `<div class="shell">
     <header class="top">
       <div class="band top-band">
-        <a class="brand" href="#/getting-started" aria-label="bb84 docs"><img src="/bb84-logo-96.png" alt="" /></a>
+        <a class="brand" href="#/getting-started" aria-label="nexq docs"><img src="/nexq-logo-96.png" alt="" /></a>
         <a class="guides" href="#/getting-started">${icon("book")}<span>Guides</span></a>
         <div class="top-actions">
           <button class="search-btn" type="button">${icon("search")}<span>Search</span><kbd>CTRL-K</kbd></button>
-          <a class="login" href="https://docs.bb84.live/login?redirect_uri=/docs/getting-started">Log In</a>
+          <a class="login" href="https://docs.nexq.pro/login?redirect_uri=/docs/getting-started">Log In</a>
         </div>
       </div>
     </header>
@@ -190,7 +190,7 @@ function rewriteLinks(doc) {
 
 async function show(slug) {
   const page = flat.find((item) => item.slug === slug) ?? flat[0];
-  document.title = `${page.title} | BB84`;
+  document.title = `${page.title} | nexq`;
   renderShell(page.slug);
   const load = files[`../content/${page.slug}.md`];
   const doc = document.querySelector(".markdown");

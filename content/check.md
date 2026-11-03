@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-10-28T21:09:44.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Technology
@@ -39,13 +39,13 @@ Quantum circuits run on real QPUs, and Solana coordinates, pays, checks and reco
 
 ## Quantum-proof custody: funds that only move with a Falcon signature
 
-bb84 adds post-quantum custody to Solana at the app level, today: Falcon-512 signatures checked by a Solana program, with no protocol change needed.
+nexq adds post-quantum custody to Solana at the app level, today: Falcon-512 signatures checked by a Solana program, with no protocol change needed.
 
 * **Quantum Proof Table.** Each owner's 897-byte Falcon key is stored on-chain once, with its QPU receipt and registration slot. After that, a transaction carries only the 666-byte signature.
 * **Irreversible Q-Day switch.** Once the owner turns it on, the Ed25519 key can no longer move funds, even if it leaks. Only a Falcon signature, verified on-chain, can.
 * **Throwaway fee payer.** A relayer pays the fee and never controls funds. The Falcon signature binds the destination, amount, nonce and expiry, so it can't be redirected or replayed.
 
-See [bb84 Vault](products/vault.md) and [bb84 Wallet](products/wallet.md).
+See [nexq Vault](products/vault.md) and [nexq Wallet](products/wallet.md).
 
 ## For Ethereum developers: Ethereum concepts → Solana equivalents
 
@@ -57,7 +57,7 @@ See [bb84 Vault](products/vault.md) and [bb84 Wallet](products/wallet.md).
 | Frame transactions      | Verify instruction + execute instruction (Instructions sysvar introspection) |
 | Native PQ signatures    | Would need a new precompile via a SIMD proposal                              |
 | LeanSPHINCS aggregation | One STARK proof verified on-chain (research stage)                           |
-| Daisugi testnet         | Solana devnet + bb84 programs, relayer and explorer pages                    |
+| Daisugi testnet         | Solana devnet + nexq programs, relayer and explorer pages                    |
 
 ## Falcon smart account: one signature, any instruction
 
@@ -68,7 +68,7 @@ See [bb84 Vault](products/vault.md) and [bb84 Wallet](products/wallet.md).
 
 > **Quantum IDs:** .quantum and .pqc names, seeded via real QPUs, put a Falcon wallet, multisig and quantum proof behind a readable name. See [Quantum ID](products/quantum-id.md).
 
-## Alpenglow: faster Solana, made quantum-safer by bb84
+## Alpenglow: faster Solana, made quantum-safer by nexq
 
 Alpenglow activated on Solana mainnet at epoch 1064 (around October 21, 2026). Faster finality makes post-quantum custody on Solana even more practical.
 
@@ -80,9 +80,9 @@ Alpenglow activated on Solana mainnet at epoch 1064 (around October 21, 2026). F
 
 * Practical multi-transaction PQ signatures
 * Faster commit-reveal finality for rng
-* A near-real-time classical channel for the BB84 lab
+* A near-real-time classical channel for the NEXQ lab
 
-**What bb84 adds**
+**What nexq adds**
 
 * Falcon-512 vaults and smart accounts
 * An irreversible Q-Day switch for every vault
@@ -92,5 +92,5 @@ Alpenglow activated on Solana mainnet at epoch 1064 (around October 21, 2026). F
 ## Quantum stack: built on Ket
 
 * **Ket.** A Python-embedded quantum language with the Libket Rust runtime and the KBW simulator for CPU and GPU. Exports OpenQASM.
-* **Rust-native oracle.** The oracle uses Libket directly, with a shared `bb84-types` crate for formats, IDs and hashing used by both oracle and programs.
+* **Rust-native oracle.** The oracle uses Libket directly, with a shared `nexq-types` crate for formats, IDs and hashing used by both oracle and programs.
 * **Real hardware.** 12 QPUs from 6 vendors through IBM Quantum and Amazon Braket. Randomness is batched into one job with many shots. See [Hardware](hardware.md).

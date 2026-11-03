@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-10-28T21:09:14.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Roadmap
@@ -18,7 +18,7 @@ agentTools:
 | 02 | Checks                      |
 | 03 | Security                    |
 | 04 | Identity                    |
-| 05 | $BB84 Token                 |
+| 05 | $NEXQ Token                 |
 | 06 | Launch                      |
 | 07 | Expansion                   |
 | 08 | Ecosystem                   |
@@ -34,36 +34,36 @@ solana-qsim: QPU results scored on-chain, starting with a Rigetti GHZ-5 run. The
 
 ## Stage 03 · Security
 
-bb84 Vault and bb84 Wallet on Falcon-512 (on devnet), then a relayer web service, a browser wallet and bb84 Multisig.
+nexq Vault and nexq Wallet on Falcon-512 (on devnet), then a relayer web service, a browser wallet and nexq Multisig.
 
 ## Stage 04 · Identity
 
-Quantum IDs: .quantum and .pqc names with bb84 Wallets, bb84 Multisig and quantum proofs. Then bb84 Messages with ML-KEM.
+Quantum IDs: .quantum and .pqc names with nexq Wallets, nexq Multisig and quantum proofs. Then nexq Messages with ML-KEM.
 
-## Stage 05 · $BB84 Token
+## Stage 05 · $NEXQ Token
 
-$BB84 on Solana (Token-2022), used to create vaults, launch tokens and pay for bb84's quantum products.
+$NEXQ on Solana (Token-2022), used to create vaults, launch tokens and pay for nexq's quantum products.
 
 * [ ] Token details and allocation published
-* [ ] Vault and multisig creation with $BB84
-* [ ] Post-quantum token launches on Token-2022, for $BB84 holders
+* [ ] Vault and multisig creation with $NEXQ
+* [ ] Post-quantum token launches on Token-2022, for $NEXQ holders
 * [ ] Revenue buyback and burn
-* [ ] Oracle staking and slashing for bb84 RNG providers
+* [ ] Oracle staking and slashing for nexq RNG providers
 
 ## Stage 06 · Launch
 
-Building the community and launching $BB84.
+Building the community and launching $NEXQ.
 
 * [ ] Community building
-* [ ] Presale of $BB84 on Solrocket ({{PRESALE_DATE}})
+* [ ] Presale of $NEXQ on Solrocket ({{PRESALE_DATE}})
 * [ ] Official launch on Raydium ({{LAUNCH_DATE}})
 * [ ] Strategic marketing campaigns
 * [ ] Listing on CoinMarketCap (CMC) and CoinGecko (CG)
-* [ ] Staking $BB84, with rewards from bb84's quantum products
+* [ ] Staking $NEXQ, with rewards from nexq's quantum products
 
 ## Stage 07 · Expansion
 
-Growing the community and putting bb84 products inside other wallets and dApps.
+Growing the community and putting nexq products inside other wallets and dApps.
 
 * [ ] Expansion of the community
 * [ ] Global marketing initiatives
@@ -75,7 +75,7 @@ Growing the community and putting bb84 products inside other wallets and dApps.
 
 ## Stage 08 · Ecosystem
 
-SDK, CLI, bb84 Lab and partner integrations.
+SDK, CLI, nexq Lab and partner integrations.
 
 ## Stage 09 · Research
 

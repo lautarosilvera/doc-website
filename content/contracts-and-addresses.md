@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-11-02T07:55:16.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Contracts and addresses
@@ -26,7 +26,7 @@ Quantum IDs run on Solana mainnet. Every address below is public, so you can che
 | qpt            | [`FEgN9mDUsP7VzuWFFteYRLCts6tSpBmggxdFrhpSJhe1`](https://solscan.io/account/FEgN9mDUsP7VzuWFFteYRLCts6tSpBmggxdFrhpSJhe1) | 2026-11-01, slot 464,259,641                                                       |
 | qproof         | [`2VLtHKCywYPKCwuVrCaknUDbTRUnTry7fFTEcidheVK7`](https://solscan.io/account/2VLtHKCywYPKCwuVrCaknUDbTRUnTry7fFTEcidheVK7) | 2026-11-01, slot 464,259,528                                                       |
 
-During Beta, bb84 can still update these programs. Every update is a public transaction you can see on the program's Solscan page.
+During Beta, nexq can still update these programs. Every update is a public transaction you can see on the program's Solscan page.
 
 ### Programs Quantum IDs build on
 

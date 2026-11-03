@@ -2,7 +2,7 @@ export const pages = [
   {
     section: "Getting started",
     items: [
-      { slug: "getting-started", title: "Welcome to BB84", icon: "🙂" },
+      { slug: "getting-started", title: "Welcome to nexq", icon: "🙂" },
       { slug: "check", title: "Technology", icon: "💻" },
       { slug: "hardware", title: "Hardware", icon: "⚙️" },
       { slug: "roadmap", title: "Roadmap", icon: "📌" },
@@ -14,8 +14,8 @@ export const pages = [
     section: "Products",
     items: [
       { slug: "quantum-gateway", title: "Quantum Gateway", icon: "⚛️" },
-      { slug: "bb84-wallet", title: "bb84 Wallet", icon: "⚛️" },
-      { slug: "bb84-vault", title: "bb84 Vault", icon: "⚛️" },
+      { slug: "nexq-wallet", title: "nexq Wallet", icon: "⚛️" },
+      { slug: "nexq-vault", title: "nexq Vault", icon: "⚛️" },
       {
         slug: "quantum-id",
         title: "Quantum ID",
@@ -31,22 +31,22 @@ export const pages = [
           ["contracts-and-addresses", "Contracts and addresses"],
         ],
       },
-      { slug: "bb84-rng", title: "bb84 RNG", icon: "⚛️" },
+      { slug: "nexq-rng", title: "nexq RNG", icon: "⚛️" },
       { slug: "solana-qsim", title: "solana-qsim", icon: "⚛️" },
-      { slug: "bb84-multisig", title: "bb84 Multisig", icon: "⚛️" },
-      { slug: "bb84-messages", title: "bb84 Messages", icon: "⚛️" },
-      { slug: "bb84-lab", title: "bb84 Lab", icon: "⚛️" },
+      { slug: "nexq-multisig", title: "nexq Multisig", icon: "⚛️" },
+      { slug: "nexq-messages", title: "nexq Messages", icon: "⚛️" },
+      { slug: "nexq-lab", title: "nexq Lab", icon: "⚛️" },
     ],
   },
   {
     section: "Socials",
     items: [
-      { title: "X", href: "https://x.com/pro_bb84", external: true, iconClass: "fa-brands fa-x-twitter" },
-      { title: "Telegram", href: "https://t.me/bb84live", external: true, iconClass: "fa-brands fa-telegram" },
-      { title: "Github", href: "https://github.com/bb84-live", external: true, iconClass: "fa-brands fa-github" },
-      { title: "Web", href: "https://bb84.live/", external: true, iconClass: "fa-solid fa-globe" },
-      { title: "Qexplorer", href: "https://explorer.bb84.live/", external: true, iconClass: "fa-solid fa-magnifying-glass" },
-      { title: "Quantum Lab", href: "https://lab.bb84.live/", external: true, iconClass: "fa-solid fa-flask" },
+      { title: "X", href: "https://x.com/NexqPro", external: true, iconClass: "fa-brands fa-x-twitter" },
+      { title: "Telegram", href: "https://t.me/nexqpro", external: true, iconClass: "fa-brands fa-telegram" },
+      { title: "Github", href: "https://github.com/NexQ", external: true, iconClass: "fa-brands fa-github" },
+      { title: "Web", href: "https://nexq.pro/", external: true, iconClass: "fa-solid fa-globe" },
+      { title: "Qexplorer", href: "https://explorer.nexq.pro/", external: true, iconClass: "fa-solid fa-magnifying-glass" },
+      { title: "Quantum Lab", href: "https://lab.nexq.pro/", external: true, iconClass: "fa-solid fa-flask" },
     ],
   },
   {
@@ -73,14 +73,14 @@ export const flat = pages.flatMap((group) =>
 );
 
 const linkAliases = {
-  wallet: "bb84-wallet",
-  vault: "bb84-vault",
-  multisig: "bb84-multisig",
-  messages: "bb84-messages",
-  rng: "bb84-rng",
+  wallet: "nexq-wallet",
+  vault: "nexq-vault",
+  multisig: "nexq-multisig",
+  messages: "nexq-messages",
+  rng: "nexq-rng",
   qsim: "solana-qsim",
   gateway: "quantum-gateway",
-  lab: "bb84-lab",
+  lab: "nexq-lab",
   readme: "getting-started",
 };
 

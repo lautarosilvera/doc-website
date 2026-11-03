@@ -1,10 +1,10 @@
 ---
 updatedAt: 2026-10-28T21:11:45.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
-# bb84 Wallet
+# nexq Wallet
 
 #
 
@@ -12,7 +12,7 @@ agentTools:
 
 ## One Falcon-512 signature, any instruction.
 
-bb84 Wallet is a smart account on Solana controlled by a Falcon-512 key. It holds SOL, owns token accounts and calls other programs, and one Falcon signature authorises a whole transaction.
+nexq Wallet is a smart account on Solana controlled by a Falcon-512 key. It holds SOL, owns token accounts and calls other programs, and one Falcon signature authorises a whole transaction.
 
 ## How it works: a smart account behind every registered key
 
@@ -44,8 +44,8 @@ bb84 Wallet is a smart account on Solana controlled by a Falcon-512 key. It hold
 
 * **Relayer service.** Accepts Falcon-signed requests and pays the fee, so no terminal is needed.
 * **Browser wallet.** Creates the Falcon key and signs in the browser. Download: {{WALLET_DOWNLOAD_URL}}
-* **Behind a name.** Every [Quantum ID](quantum-id.md) comes with a bb84 Wallet.
+* **Behind a name.** Every [Quantum ID](quantum-id.md) comes with a nexq Wallet.
 
 ## Related
 
-[bb84 Vault](vault.md) · [Quantum ID](quantum-id.md) · [All products](README.md)
+[nexq Vault](vault.md) · [Quantum ID](quantum-id.md) · [All products](README.md)

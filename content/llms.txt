@@ -1,34 +1,34 @@
-# BB84 Documentation
+# NEXQ Documentation
 
-> Documentation for BB84
+> Documentation for NEXQ
 
 ## Guides: Getting Started
-- [Welcome to BB84](https://docs.bb84.live/#/getting-started)
-- [Technology](https://docs.bb84.live/#/check)
-- [Hardware](https://docs.bb84.live/#/hardware)
-- [Roadmap](https://docs.bb84.live/#/roadmap)
-- [Tokenomics](https://docs.bb84.live/#/tokenomics)
-- [Developers](https://docs.bb84.live/#/developers)
+- [Welcome to nexq](https://docs.nexq.pro/#/getting-started)
+- [Technology](https://docs.nexq.pro/#/check)
+- [Hardware](https://docs.nexq.pro/#/hardware)
+- [Roadmap](https://docs.nexq.pro/#/roadmap)
+- [Tokenomics](https://docs.nexq.pro/#/tokenomics)
+- [Developers](https://docs.nexq.pro/#/developers)
 
 ## Guides: PRODUCTS
-- [Quantum Gateway](https://docs.bb84.live/#/quantum-gateway)
-- [bb84 Wallet](https://docs.bb84.live/#/bb84-wallet)
-- [bb84 Vault](https://docs.bb84.live/#/bb84-vault)
-- [Quantum ID](https://docs.bb84.live/#/quantum-id)
-  - [Mint a Quantum ID](https://docs.bb84.live/#/mint-a-quantum-id)
-  - [Falcon key and activation](https://docs.bb84.live/#/falcon-key-and-activation)
-  - [Falcon wallets](https://docs.bb84.live/#/falcon-wallets)
-  - [Send, receive and look up](https://docs.bb84.live/#/send-receive-and-look-up)
-  - [Manage your Falcon key](https://docs.bb84.live/#/manage-your-falcon-key)
-  - [Renew, sell and transfer](https://docs.bb84.live/#/renew-sell-and-transfer)
-  - [How Falcon-512 works](https://docs.bb84.live/#/how-falcon-512-works)
-  - [Contracts and addresses](https://docs.bb84.live/#/contracts-and-addresses)
-- [bb84 RNG](https://docs.bb84.live/#/bb84-rng)
-- [solana-qsim](https://docs.bb84.live/#/solana-qsim)
-- [bb84 Multisig](https://docs.bb84.live/#/bb84-multisig)
-- [bb84 Messages](https://docs.bb84.live/#/bb84-messages)
-- [bb84 Lab](https://docs.bb84.live/#/bb84-lab)
+- [Quantum Gateway](https://docs.nexq.pro/#/quantum-gateway)
+- [nexq Wallet](https://docs.nexq.pro/#/nexq-wallet)
+- [nexq Vault](https://docs.nexq.pro/#/nexq-vault)
+- [Quantum ID](https://docs.nexq.pro/#/quantum-id)
+  - [Mint a Quantum ID](https://docs.nexq.pro/#/mint-a-quantum-id)
+  - [Falcon key and activation](https://docs.nexq.pro/#/falcon-key-and-activation)
+  - [Falcon wallets](https://docs.nexq.pro/#/falcon-wallets)
+  - [Send, receive and look up](https://docs.nexq.pro/#/send-receive-and-look-up)
+  - [Manage your Falcon key](https://docs.nexq.pro/#/manage-your-falcon-key)
+  - [Renew, sell and transfer](https://docs.nexq.pro/#/renew-sell-and-transfer)
+  - [How Falcon-512 works](https://docs.nexq.pro/#/how-falcon-512-works)
+  - [Contracts and addresses](https://docs.nexq.pro/#/contracts-and-addresses)
+- [nexq RNG](https://docs.nexq.pro/#/nexq-rng)
+- [solana-qsim](https://docs.nexq.pro/#/solana-qsim)
+- [nexq Multisig](https://docs.nexq.pro/#/nexq-multisig)
+- [nexq Messages](https://docs.nexq.pro/#/nexq-messages)
+- [nexq Lab](https://docs.nexq.pro/#/nexq-lab)
 
 ## Guides: MISC
-- [Terms and Conditions](https://docs.bb84.live/#/terms-and-conditions)
-- [Privacy Policy](https://docs.bb84.live/#/privacy-policy)
+- [Terms and Conditions](https://docs.nexq.pro/#/terms-and-conditions)
+- [Privacy Policy](https://docs.nexq.pro/#/privacy-policy)

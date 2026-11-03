@@ -1,6 +1,6 @@
-# bb84 docs
+# nexq docs
 
-Live at [docs.bb84.live](https://docs.bb84.live/#/getting-started). Pages are markdown in `content/`.
+Live at [docs.nexq.pro](https://docs.nexq.pro/#/getting-started). Pages are markdown in `content/`.
 
 | Path | What it is |
 | --- | --- |

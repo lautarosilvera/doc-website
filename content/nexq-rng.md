@@ -1,10 +1,10 @@
 ---
 updatedAt: 2026-10-28T21:13:11.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
-# bb84 RNG
+# nexq RNG
 
 <br />
 

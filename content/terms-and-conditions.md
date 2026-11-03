@@ -1,23 +1,23 @@
 ---
 updatedAt: 2026-11-02T02:46:56.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Terms and Conditions
 
 <br />
 
-### Terms and Conditions governing the use of bb84, .Quantum IDs, .pqc IDs and all associated services.
+### Terms and Conditions governing the use of nexq, .Quantum IDs, .pqc IDs and all associated services.
 
 **Last Updated: 2 November 2026**
 
-Please read these Terms and Conditions ("Terms") carefully before using bb84 ("bb84", "we", "us", or "our"). The services covered are listed in section 2 ("Services"). By accessing or using any part of the Services, you ("User", "you", "your") agree to be bound by these Terms. The ways you use them include:
+Please read these Terms and Conditions ("Terms") carefully before using nexq ("nexq", "we", "us", or "our"). The services covered are listed in section 2 ("Services"). By accessing or using any part of the Services, you ("User", "you", "your") agree to be bound by these Terms. The ways you use them include:
 
-* visiting bb84.live or its subdomains;
+* visiting nexq.pro or its subdomains;
 * registering, renewing, buying, selling or using a `.quantum` or `.pqc` name;
 * creating or using a Falcon-512 key, a name wallet or a Quantum Vault;
-* using the bb84 relayer, explorer or software.
+* using the nexq relayer, explorer or software.
 
 If you do not agree to these Terms, do not use the Services.
 
@@ -37,22 +37,22 @@ If you do not agree to these Terms, do not use the Services.
 
 ### 2. The Services
 
-2.1. bb84 connects real quantum computers to the Solana blockchain. The Services include the following products, with their status as of the date above:
+2.1. nexq connects real quantum computers to the Solana blockchain. The Services include the following products, with their status as of the date above:
 
 | Product                                        | What it is                                                                                                                                   | Status                                       |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | **Quantum ID / .Quantum Domains** (`.quantum`) | Names on Solana. Each is an SPL Name Service subdomain and a Metaplex Core NFT, with its own name wallet                                     | Live on Solana mainnet                       |
 | **Quantum ID** (`.pqc`)                        | The same kind of names under the `pqc` root                                                                                                  | Solana devnet                                |
-| **bb84 Wallet**                                | A Falcon-512 smart account (the **Quantum Vault** in the `.quantum` app): one Falcon signature authorizes any Solana instruction             | Mainnet (inside .Quantum Domains) and devnet |
-| **bb84 Vault**                                 | Falcon-512 custody with an optional, irreversible **Q-Day protection** switch                                                                | Mainnet (inside .Quantum Domains) and devnet |
-| **bb84 RNG** (`qentropy`)                      | Quantum-seeded commit-reveal randomness for Solana programs                                                                                  | Devnet                                       |
+| **nexq Wallet**                                | A Falcon-512 smart account (the **Quantum Vault** in the `.quantum` app): one Falcon signature authorizes any Solana instruction             | Mainnet (inside .Quantum Domains) and devnet |
+| **nexq Vault**                                 | Falcon-512 custody with an optional, irreversible **Q-Day protection** switch                                                                | Mainnet (inside .Quantum Domains) and devnet |
+| **nexq RNG** (`qentropy`)                      | Quantum-seeded commit-reveal randomness for Solana programs                                                                                  | Devnet                                       |
 | **solana-qsim** (`qsim`)                       | On-chain checks of quantum-computer results                                                                                                  | Devnet; open source                          |
-| **bb84 proof receipts** (`qproof`)             | Receipts for quantum-computer jobs                                                                                                           | Mainnet and devnet                           |
-| **bb84 relayer**                               | Hands out quantum-computer seed material for new keys and, where offered, submits transactions and pays network fees for you                 | Mainnet (seed material only) and devnet      |
-| **bb84 Explorer and websites**                 | Read-only views of on-chain data and product information                                                                                     | Live                                         |
+| **nexq proof receipts** (`qproof`)             | Receipts for quantum-computer jobs                                                                                                           | Mainnet and devnet                           |
+| **nexq relayer**                               | Hands out quantum-computer seed material for new keys and, where offered, submits transactions and pays network fees for you                 | Mainnet (seed material only) and devnet      |
+| **nexq Explorer and websites**                 | Read-only views of on-chain data and product information                                                                                     | Live                                         |
 | **Quantum Gateway**                            | Running circuits on real quantum computers from a Solana wallet, paid through on-chain escrow                                                | In design                                    |
-| **bb84 Multisig, bb84 Messages, bb84 Lab**     | M-of-N post-quantum treasuries; post-quantum encrypted messages between wallets; the BB84 protocol on a real quantum computer                | Planned                                      |
-| **bb84 SDK, scan, migrate, recovery, drop**    | Developer packages; exposed-key checks; moving funds into a bb84 Vault; backup and time-locked recovery; post-quantum encrypted file sharing | Planned                                      |
+| **nexq Multisig, nexq Messages, nexq Lab**     | M-of-N post-quantum treasuries; post-quantum encrypted messages between wallets; the NEXQ protocol on a real quantum computer                | Planned                                      |
+| **nexq SDK, scan, migrate, recovery, drop**    | Developer packages; exposed-key checks; moving funds into a nexq Vault; backup and time-locked recovery; post-quantum encrypted file sharing | Planned                                      |
 | **EVM**                                        | The same post-quantum design for EVM accounts, built on the Daisugi test network                                                             | In development (test network only)           |
 
 2.1a. **Planned and in-design products are not available yet.** Descriptions on our websites show intended features, which may change or never launch. When a product launches, it is covered by these Terms, plus any additional terms we publish for it.
@@ -89,7 +89,7 @@ We do not store, manage, or have access to your private keys, seed phrases or Fa
 4.1. **What a name is.** A `.quantum` name (for example `alice.quantum`) is:
 
 * a subdomain of the `quantum` root in the SPL Name Service on Solana;
-* a Metaplex Core NFT in the "bb84 .quantum names" collection;
+* a Metaplex Core NFT in the "nexq .quantum names" collection;
 * a **name wallet**, which only the Falcon-512 key bound to the name can spend.
 
 Only Falcon keys seeded from a real quantum computer, with an on-chain `qproof` receipt, can be bound to a name.
@@ -101,7 +101,7 @@ They are **not affiliated with the Unstoppable Domains&#x20;**`.quantum`**&#x20;
 4.3. **Registration fee.** Names are registered for **1 to 5 years**:
 
 * **Price:** a per-year fee, shown in the application before you confirm. At launch it is 0.1 SOL per year.
-* **Payment:** in SOL, paid to the bb84 fee receiver.
+* **Payment:** in SOL, paid to the nexq fee receiver.
 * **Network fees:** standard Solana network and priority fees apply on top.
 
 Fees may change for future registrations and renewals; a change does not affect years already paid.
@@ -125,7 +125,7 @@ Fees may change for future registrations and renewals; a change does not affect 
   * During the lock, the previous holder's Falcon key can move the wallet's funds to safety.
   * It cannot take the name back.
 * **Before you buy:** check the name's state in the application. Names that are not Falcon-listed carry this delay.
-* **Royalties:** a **10% royalty** on secondary sales goes to the bb84 fee receiver. Enforcement depends on each marketplace's support for Metaplex royalties.
+* **Royalties:** a **10% royalty** on secondary sales goes to the nexq fee receiver. Enforcement depends on each marketplace's support for Metaplex royalties.
 
 4.9. **Records.** You can attach public records to your name (for example avatar, links and addresses), up to 400 bytes. **Records are public on the blockchain.** Do not store personal or confidential information in them. Records written by a previous holder are not shown as the current holder's.
 
@@ -140,7 +140,7 @@ Fees may change for future registrations and renewals; a change does not affect 
 
 This applies to names or records that are offensive, impersonate a person, project or brand, infringe trademarks or other rights, or otherwise violate these Terms.
 
-4.12. **What the administrators can change.** The bb84 administrator can change future fees, royalties and metadata links. The program's upgrade authority can upgrade the `.quantum` program. We intend to move upgrade control to a multisig. We will make reasonable efforts to announce material changes.
+4.12. **What the administrators can change.** The nexq administrator can change future fees, royalties and metadata links. The program's upgrade authority can upgrade the `.quantum` program. We intend to move upgrade control to a multisig. We will make reasonable efforts to announce material changes.
 
 4.13. **No guarantee of value.** We make no guarantees regarding the future value, utility or liquidity of any `.quantum` name.
 
@@ -168,7 +168,7 @@ This applies to names or records that are offensive, impersonate a person, proje
 
 6.3. **Check before you sign.** You are solely responsible for reviewing what you sign. The program executes exactly what your key signed.
 
-6.4. **Relayer.** Where offered, the bb84 relayer submits Falcon-signed requests and pays the network fee. It does not hold your keys and cannot change your requests. We may refuse, rate-limit or stop relaying any request at any time. If the relayer is unavailable, you can submit transactions yourself.
+6.4. **Relayer.** Where offered, the nexq relayer submits Falcon-signed requests and pays the network fee. It does not hold your keys and cannot change your requests. We may refuse, rate-limit or stop relaying any request at any time. If the relayer is unavailable, you can submit transactions yourself.
 
 6.5. **Faucet.** Faucets that hand out test SOL exist on devnet only and are rate-limited.
 
@@ -176,7 +176,7 @@ This applies to names or records that are offensive, impersonate a person, proje
 
 ### 7. Quantum Computers, Randomness and Receipts
 
-7.1. **Seed material.** bb84 uses bits measured on real quantum computers, currently Rigetti Cepheus-1-108Q through Amazon Braket and IBM Quantum systems, as seed material and as the subject of on-chain receipts.
+7.1. **Seed material.** nexq uses bits measured on real quantum computers, currently Rigetti Cepheus-1-108Q through Amazon Braket and IBM Quantum systems, as seed material and as the subject of on-chain receipts.
 
 **We are not affiliated with, endorsed by or sponsored by IBM, Amazon Web Services, Rigetti or any other hardware provider.**
 
@@ -215,17 +215,17 @@ They have been tested but may contain bugs or vulnerabilities that cause the los
 
 ***
 
-### 10. The $BB84 Token
+### 10. The $NEXQ Token
 
-10.1. **What it is.** $BB84 is the token of the bb84 ecosystem: a Token-2022 token on Solana with a fixed supply of 1 billion, intended for use across bb84's products.
+10.1. **What it is.** $NEXQ is the token of the nexq ecosystem: a Token-2022 token on Solana with a fixed supply of 1 billion, intended for use across nexq's products.
 
-Its allocation, vesting, liquidity lock and launch plan are published on our [Tokenomics page](https://bb84.live/tokenomics). They may change before launch; the page in force at the time governs.
+Its allocation, vesting, liquidity lock and launch plan are published on our [Tokenomics page](https://nexq.pro/tokenomics). They may change before launch; the page in force at the time governs.
 
 10.2. **Presale and launch platforms.** The presale runs on the Solrocket launchpad, and the launch on Raydium. Liquidity and vesting locks use Streamflow. These platforms are operated by third parties under their own terms. We are not responsible for their operation, availability, fees or security.
 
-10.3. **Not an investment.** $BB84 is offered as a utility token for the bb84 ecosystem. Buying, holding or receiving it:
+10.3. **Not an investment.** $NEXQ is offered as a utility token for the nexq ecosystem. Buying, holding or receiving it:
 
-* does **not** give you ownership, equity, profit share, dividends or governance rights in bb84, unless we expressly state otherwise in writing;
+* does **not** give you ownership, equity, profit share, dividends or governance rights in nexq, unless we expressly state otherwise in writing;
 * does **not** entitle you to any return.
 
 We make **no promise** that the token will have value, liquidity, a listing on any exchange or aggregator (including centralized exchanges, CoinMarketCap or CoinGecko), staking rewards, or any particular use.
@@ -236,11 +236,11 @@ We make **no promise** that the token will have value, liquidity, a listing on a
 * market manipulation by others;
 * regulatory changes that limit or prohibit the token in your jurisdiction.
 
-10.5. **Your responsibility.** You are solely responsible for determining whether you may lawfully buy, hold or sell $BB84 in your jurisdiction. **You must not take part in the presale or acquire the token if doing so is unlawful where you live or are a resident**, including jurisdictions under sanctions.
+10.5. **Your responsibility.** You are solely responsible for determining whether you may lawfully buy, hold or sell $NEXQ in your jurisdiction. **You must not take part in the presale or acquire the token if doing so is unlawful where you live or are a resident**, including jurisdictions under sanctions.
 
 10.6. **No refunds.** Presale purchases and token transactions are final and non-refundable, except where we expressly state otherwise or where the law requires.
 
-10.7. **Fake tokens and scams.** Only token and contract addresses announced on our official channels ([bb84.live](https://bb84.live), [x.com/pro_bb84](https://x.com/pro_bb84) and [t.me/bb84live](https://t.me/bb84live)) are ours. We will never ask for your private keys or seed phrase.
+10.7. **Fake tokens and scams.** Only token and contract addresses announced on our official channels ([nexq.pro](https://nexq.pro), [x.com/NexqPro](https://x.com/NexqPro) and [t.me/nexqpro](https://t.me/nexqpro)) are ours. We will never ask for your private keys or seed phrase.
 
 ***
 
@@ -266,9 +266,9 @@ We may suspend or refuse access to the Services for any user or name that violat
 
 ### 12. Intellectual Property and Open Source
 
-12.1. The bb84 name, logos, website content and artwork are the property of bb84 and its contributors.
+12.1. The nexq name, logos, website content and artwork are the property of nexq and its contributors.
 
-12.2. Some bb84 software is published under open-source licenses (for example `solana-qsim` under the MIT License). Third-party components are used under their own licenses, including blueshift's `solana-falcon512` and `falcon-rust`. Those licenses govern your use of that code.
+12.2. Some nexq software is published under open-source licenses (for example `solana-qsim` under the MIT License). Third-party components are used under their own licenses, including blueshift's `solana-falcon512` and `falcon-rust`. Those licenses govern your use of that code.
 
 12.3. You keep any rights you have in the content of your records. By publishing records or using a name, you grant us a limited, non-exclusive license to display your name, records and NFT metadata in order to operate the Services.
 
@@ -286,7 +286,7 @@ We may suspend or refuse access to the Services for any user or name that violat
 
 ### 14. Limitation of Liability
 
-14.1. TO THE MAXIMUM EXTENT PERMITTED BY LAW, BB84 AND ITS FOUNDERS, CONTRIBUTORS AND AFFILIATES SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, INCLUDING LOSS OF FUNDS, KEYS, NAMES, TOKENS, DATA, PROFITS OR BUSINESS OPPORTUNITY, ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF THE SERVICES.
+14.1. TO THE MAXIMUM EXTENT PERMITTED BY LAW, NEXQ AND ITS FOUNDERS, CONTRIBUTORS AND AFFILIATES SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, INCLUDING LOSS OF FUNDS, KEYS, NAMES, TOKENS, DATA, PROFITS OR BUSINESS OPPORTUNITY, ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF THE SERVICES.
 
 14.2. IN NO EVENT SHALL OUR TOTAL LIABILITY EXCEED THE FEES YOU PAID TO US IN THE 12 MONTHS PRECEDING THE CLAIM.
 
@@ -298,7 +298,7 @@ We may suspend or refuse access to the Services for any user or name that violat
 
 ### 15. Indemnification
 
-You agree to indemnify, defend and hold harmless bb84 and its founders, contributors and affiliates from and against any claims, liabilities, damages, losses and expenses (including reasonable legal fees) arising out of or in connection with:
+You agree to indemnify, defend and hold harmless nexq and its founders, contributors and affiliates from and against any claims, liabilities, damages, losses and expenses (including reasonable legal fees) arising out of or in connection with:
 
 * your use of the Services;
 * your violation of these Terms or of any applicable law;
@@ -321,7 +321,7 @@ You agree to indemnify, defend and hold harmless bb84 and its founders, contribu
 
 17.1. We may suspend or stop any off-chain part of the Services at any time, with or without notice, including the websites, relayer, metadata pinning and RPC proxy.
 
-17.2. Your names, Falcon keys and funds stay on the Solana blockchain regardless. You can still use them with your own keys and other compatible software, but bb84 applications and relayer services may no longer be available.
+17.2. Your names, Falcon keys and funds stay on the Solana blockchain regardless. You can still use them with your own keys and other compatible software, but nexq applications and relayer services may no longer be available.
 
 ***
 
@@ -331,7 +331,7 @@ You agree to indemnify, defend and hold harmless bb84 and its founders, contribu
 
 18.2. Any disputes arising from or relating to these Terms or your use of the Services shall first be resolved through good-faith negotiation. If negotiation fails, disputes shall be resolved through binding arbitration in accordance with the rules of a mutually agreed arbitration body.
 
-18.3. You agree to waive any right to participate in a class action lawsuit or class-wide arbitration against bb84.
+18.3. You agree to waive any right to participate in a class action lawsuit or class-wide arbitration against nexq.
 
 ***
 
@@ -341,10 +341,10 @@ You agree to indemnify, defend and hold harmless bb84 and its founders, contribu
 
 19.2. Our failure to enforce any provision of these Terms shall not be deemed a waiver of that provision.
 
-19.3. These Terms, together with the [Privacy Policy](https://docs.bb84.live/#/privacy-policy), constitute the entire agreement between you and bb84 regarding your use of the Services.
+19.3. These Terms, together with the [Privacy Policy](https://docs.nexq.pro/#/privacy-policy), constitute the entire agreement between you and nexq regarding your use of the Services.
 
 ***
 
 ### Contact
 
-For questions about these Terms, reach out to us on [X](https://x.com/pro_bb84). Official channels: [bb84.live](https://bb84.live), [x.com/pro_bb84](https://x.com/pro_bb84) and [t.me/bb84live](https://t.me/bb84live).
+For questions about these Terms, reach out to us on [X](https://x.com/NexqPro). Official channels: [nexq.pro](https://nexq.pro), [x.com/NexqPro](https://x.com/NexqPro) and [t.me/nexqpro](https://t.me/nexqpro).

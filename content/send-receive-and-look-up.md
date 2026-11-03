@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-11-02T07:51:22.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Send, receive and look up

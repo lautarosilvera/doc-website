@@ -1,10 +1,10 @@
 ---
 updatedAt: 2026-10-28T21:14:32.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
-# bb84 Messages
+# nexq Messages
 
 #
 
@@ -12,7 +12,7 @@ agentTools:
 
 ## Private messages that stay private after Q-Day.
 
-bb84 Messages encrypts wallet-to-wallet messages with ML-KEM, the NIST post-quantum key exchange. Messages recorded today can't be decrypted later by a quantum computer.
+nexq Messages encrypts wallet-to-wallet messages with ML-KEM, the NIST post-quantum key exchange. Messages recorded today can't be decrypted later by a quantum computer.
 
 ## How it works: post-quantum messaging between wallets
 
@@ -36,9 +36,9 @@ bb84 Messages encrypts wallet-to-wallet messages with ML-KEM, the NIST post-quan
 
 | Detail      | Value                |
 | ----------- | -------------------- |
-| SDK package | `@bb84/kem`          |
+| SDK package | `@nexq/kem`          |
 | Release     | {{MESSAGES_RELEASE}} |
 
 ## Related
 
-[Quantum ID](quantum-id.md) · [bb84 Wallet](wallet.md) · [All products](README.md)
+[Quantum ID](quantum-id.md) · [nexq Wallet](wallet.md) · [All products](README.md)

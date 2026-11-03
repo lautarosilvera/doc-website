@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-11-02T07:46:09.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Mint a Quantum ID
@@ -62,7 +62,7 @@ The transaction can't charge you more than the price you saw. If the price chang
 | The NFT       | A Metaplex Core NFT in the **Quantum IDs** collection. Its card shows your name and a dot pattern made from it. It has attributes (see ) and room for your public profile. |
 | The ID wallet | A wallet address of its own, fixed at mint. No private key exists for it: the Quantum IDs program moves its funds only when the ID's Falcon key approves.                  |
 
-The yearly fee goes to bb84's fee receiver. You can check every address on&#x20;
+The yearly fee goes to nexq's fee receiver. You can check every address on&#x20;
 
 ## After minting
 

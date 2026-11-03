@@ -1,10 +1,10 @@
 ---
 updatedAt: 2026-10-28T21:14:53.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
-# bb84 Lab
+# nexq Lab
 
 #
 
@@ -12,9 +12,9 @@ agentTools:
 
 ## The first quantum cryptography protocol, on a real QPU.
 
-bb84 Lab runs the 1984 BB84 protocol on real quantum hardware, with Solana as the public classical channel. It's the protocol our name comes from, run on today's hardware.
+nexq Lab runs the 1984 NEXQ protocol on real quantum hardware, with Solana as the public classical channel.
 
-## How it works: the BB84 protocol on a real QPU
+## How it works: the NEXQ protocol on a real QPU
 
 1. **Prepare.** Alice's qubits are prepared in random bases on a QPU.
 2. **Measure.** Bob measures each qubit in a random basis of his own.
@@ -41,4 +41,4 @@ bb84 Lab runs the 1984 BB84 protocol on real quantum hardware, with Solana as th
 
 ## Related
 
-[About the name](../about.md) · [bb84 RNG](rng.md) · [All products](README.md)
+[About the name](../about.md) · [nexq RNG](rng.md) · [All products](README.md)

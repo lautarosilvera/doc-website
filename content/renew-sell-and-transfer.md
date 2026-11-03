@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-11-02T07:53:40.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Renew, sell and transfer
@@ -55,7 +55,7 @@ The ID's wallet can hold funds, so a buyer needs to know the seller can't empty 
 Notes:
 
 * You can't list an ID that expires within 30 days. Renew it first.
-* Marketplace resales pay a 10% royalty to bb84.
+* Marketplace resales pay a 10% royalty to nexq.
 
 ## Give it to someone
 

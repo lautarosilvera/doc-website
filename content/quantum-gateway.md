@@ -1,7 +1,7 @@
 ---
 updatedAt: 2026-10-28T21:11:00.000Z
 agentTools:
-  projectIndex: https://docs.bb84.live/llms.txt
+  projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
 # Quantum Gateway
@@ -18,7 +18,7 @@ Today, running a circuit on a quantum computer means a cloud account, a credit c
 
 1. **Request.** You send the circuit, shot count, the QPU you want and a USDC payment. The payment goes into an escrow account with the circuit hash.
 2. **Run.** The gateway relayer submits that exact circuit to the QPU through Amazon Braket or IBM Quantum.
-3. **Deliver.** The relayer posts a bb84 proof receipt (job ID hash, backend, circuit hash, counts hash) and the counts.
+3. **Deliver.** The relayer posts a nexq proof receipt (job ID hash, backend, circuit hash, counts hash) and the counts.
 4. **Check.** The gateway program checks on-chain that the circuit is the one paid for, the counts match the receipt, and the score is above the threshold you set.
 5. **Settle.** If every check passes, escrow pays the relayer. If a check fails or nothing arrives before the deadline, you reclaim your funds.
 
@@ -53,15 +53,15 @@ The on-chain checker is a classical circuit simulator. It checks QPU results; it
 
 ## Status: built on pieces that already work
 
-The Gateway builds on bb84's on-chain circuit simulator and QPU job receipts, both running on Solana devnet.
+The Gateway builds on nexq's on-chain circuit simulator and QPU job receipts, both running on Solana devnet.
 
 **Working today**
 
 * On-chain circuit simulator and scoring (qsim)
-* QPU job receipts (bb84 proof)
+* QPU job receipts (nexq proof)
 * Submitting to and fetching from Amazon Braket
 * Circuit converter from OpenQASM
-* bb84 explorer
+* nexq explorer
 
 **Building next**
 
@@ -73,8 +73,8 @@ The Gateway builds on bb84's on-chain circuit simulator and QPU job receipts, bo
 
 ## Hardware: 12 QPUs to choose from
 
-Superconducting and trapped-ion processors through IBM Quantum and Amazon Braket. On-chain checking covers up to 11 qubits in one transaction, and up to 20 across transactions. See [Hardware](../hardware.md) and the explorer at <https://explorer.bb84.live>.
+Superconducting and trapped-ion processors through IBM Quantum and Amazon Braket. On-chain checking covers up to 11 qubits in one transaction, and up to 20 across transactions. See [Hardware](../hardware.md) and the explorer at <https://explorer.nexq.pro>.
 
 ## Related
 
-[solana-qsim](qsim.md) · [bb84 RNG](rng.md) · [All products](README.md)
+[solana-qsim](qsim.md) · [nexq RNG](rng.md) · [All products](README.md)
