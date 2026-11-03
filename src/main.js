@@ -91,7 +91,7 @@ function renderShell(active) {
         <a class="guides" href="#/getting-started">${icon("book")}<span>Guides</span></a>
         <div class="top-actions">
           <button class="search-btn" type="button">${icon("search")}<span>Search</span><kbd>CTRL-K</kbd></button>
-          <a class="login" href="https://docs.bb84.sh/login?redirect_uri=/docs/getting-started">Log In</a>
+          <a class="login" href="https://docs.bb84.live/login?redirect_uri=/docs/getting-started">Log In</a>
         </div>
       </div>
     </header>

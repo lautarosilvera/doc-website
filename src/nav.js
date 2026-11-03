@@ -46,7 +46,7 @@ export const pages = [
       { title: "Github", href: "https://github.com/bb84-live", external: true, iconClass: "fa-brands fa-github" },
       { title: "Web", href: "https://bb84.live/", external: true, iconClass: "fa-solid fa-globe" },
       { title: "Qexplorer", href: "https://explorer.bb84.live/", external: true, iconClass: "fa-solid fa-magnifying-glass" },
-      { title: "Quantum Lab", href: "https://lab.bb84.sh/", external: true, iconClass: "fa-solid fa-flask" },
+      { title: "Quantum Lab", href: "https://lab.bb84.live/", external: true, iconClass: "fa-solid fa-flask" },
     ],
   },
   {

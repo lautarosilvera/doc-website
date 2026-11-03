@@ -10,7 +10,7 @@ agentTools:
 
 **Status:** LIVE · **Group:** Identity & security
 
-MINT: [https://id.bb84.sh/](https://id.bb84.sh/ "https://id.bb84.sh/")
+MINT: [https://id.bb84.live/](https://id.bb84.live/ "https://id.bb84.live/")
 
 ## A name only a post-quantum key can move.
 

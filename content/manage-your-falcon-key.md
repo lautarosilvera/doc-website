@@ -42,7 +42,7 @@ The file doesn't contain your wallet's recovery phrase or private key. Still, an
 
 ## Use your key on another device or browser
 
-1. Open [id.bb84.sh](https://id.bb84.sh) there and connect the **same wallet**.
+1. Open [id.bb84.live](https://id.bb84.live) there and connect the **same wallet**.
 2. Open the account menu (top right), choose **Import a key file**, and pick your backup. If you haven't connected yet, the mint card has **I have a key file**.
 3. Check the **Falcon key** page: it should show the same fingerprint and say "Your key is active on Solana".
 
