@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-10-28T21:12:14.000Z
+updatedAt: 2026-12-13T07:30:00.000Z
 agentTools:
   projectIndex: https://docs.nexq.pro/llms.txt
 ---
@@ -8,58 +8,30 @@ agentTools:
 
 #
 
-**Status:** On devnet · **Group:** Identity & security
+**Status:** Designed for BSC testnet · **Group:** Identity & security
 
-## Funds that only a Falcon-512 signature can move.
+## Funds that only an ML-DSA-44 signature can move.
 
-Falcon-512 is the leading post-quantum signature candidate for Solana. nexq Vault uses it at the app level, before the protocol supports it: keys are registered on-chain and every withdrawal is checked by a Solana program. No protocol change needed.
+ML-DSA-44 is the signature BSC is shipping a precompile for. nexq Vault is an ERC-4337 account: the key is registered as a hash, and every withdrawal is checked by precompile `0x71`.
 
-## How it works: from key to withdrawal
+The vault contract is **not deployed yet**.
 
-1. **Seed.** A Falcon-512 key is generated from QPU bits mixed with local randomness, so no one else, nexq included, can compute it.
-2. **Register.** The 897-byte public key is stored once in the Quantum Proof Table with its QPU receipt and slot, like an address lookup table for keys.
-3. **Fund.** Anyone can send SOL to the vault or the smart wallet, or make the wallet the owner of token accounts.
-4. **Q-Day switch.** The owner turns on Q-Day mode. It's irreversible: from then on the Ed25519 key can't move funds.
-5. **Spend.** A Falcon signature over the exact instructions, nonce and expiry is verified on-chain; a relayer pays the fee.
+## From key to withdrawal
 
-## Why a table: the Quantum Proof Table
+1. **Seed.** An ML-DSA-44 key is generated from QPU bits mixed with local randomness, so no one else, nexq included, can compute it.
+2. **Register.** The account stores a hash of the 1,312-byte public key, plus the QPU receipt. The full public key travels with the user operation.
+3. **Fund.** Anyone can send BNB or BEP-20 tokens to the address. CREATE2 makes the address known before deployment.
+4. **Q-Day switch.** The owner turns it on. It is irreversible: an ECDSA path can no longer move funds.
+5. **Spend.** An ML-DSA-44 signature over the user operation hash is verified by precompile `0x71`. A bundler can pay gas.
 
-A Falcon public key (897 bytes) and a signature (666 bytes) don't fit together in one Solana transaction (1,232 bytes). So, like address lookup tables do for addresses, the table stores each owner's Falcon key once. After that, each transaction carries only the signature.
+## The Q-Day switch
 
-The registration slot is public proof the key existed at that time. A future quantum attacker could break Ed25519, but can't go back in time to register a key earlier.
+Before the switch, an ECDSA path can still withdraw. After it, only ML-DSA-44 can move funds, even if that ECDSA key leaks.
 
-## The Q-Day switch: one switch the owner can't undo
+An ECDSA admin, upgrade or recovery key left in place would undo the protection. The switch removes that path.
 
-Before Q-Day the owner can still withdraw with Ed25519. After the switch, only a Falcon signature verified on-chain can move funds, even if the Ed25519 key leaks.
+* **Irreversible.** It cannot be turned off.
+* **Bound to the payout.** The signature covers the user operation hash, so a bundler cannot redirect or replay it.
+* **Gas.** The account can pay its own gas, or a bundler can. The bundler's ECDSA signature does not authorize the spend.
 
-* **Irreversible.** `enable_qday` can't be turned off. From then on, `withdraw` fails with `QdayActive`.
-* **Bound to the payout.** The Falcon signature covers the program, entry, destination, amount and a nonce, so a relayer can't redirect or replay it.
-* **Relayer-paid.** The vault can't pay fees, so a throwaway relayer submits the transaction and never controls funds.
-
-## Cost per transaction (measured on devnet)
-
-| Instruction                       | Compute    | Transaction size |
-| --------------------------------- | ---------- | ---------------- |
-| `register`                        | 63,234 CU  | 1,212 B          |
-| `withdraw_pq` (Falcon-512 verify) | 298,426 CU | 962 B            |
-
-Vault creation fee: {{VAULT_FEE}}
-
-## What works on devnet
-
-* Falcon key registered and vault funded
-* Ed25519 withdrawal works before Q-Day
-* Q-Day mode switched on
-* Ed25519 withdrawal rejected after Q-Day (`QdayActive`)
-* Falcon-512 withdrawal succeeds, relayer-paid
-
-> **Key seeds:** the devnet keys so far were seeded from simulator bits, labelled as such on-chain. A key from a real QPU run is next.
-
-| Program | Network | Address                                        |
-| ------- | ------- | ---------------------------------------------- |
-| `qpt`   | Devnet  | `E4cwdChwHz3bqfeLUdJcRnPSsgKBEz7mwov1qCHgEmsK` |
-| `qpt`   | Mainnet | `{{MAINNET_QPT_ADDRESS}}`                      |
-
-## Related
-
-The same key also runs a [nexq Wallet](wallet.md). · [nexq Multisig](multisig.md) · [All products](README.md)
+Registration is public proof the key existed at that time. A future quantum attacker could break ECDSA. They cannot go back and register a key earlier.

@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-11-02T07:44:32.000Z
+updatedAt: 2026-12-13T07:30:00.000Z
 agentTools:
   projectIndex: https://docs.nexq.pro/llms.txt
 ---
@@ -8,67 +8,46 @@ agentTools:
 
 #
 
-**Status:** LIVE · **Group:** Identity & security
-
-MINT: [https://id.nexq.pro/](https://id.nexq.pro/ "https://id.nexq.pro/")
+**Status:** Designed for BSC testnet · **Group:** Identity & security
 
 ## A name only a post-quantum key can move.
 
-**alice.quantum** or **alice.pqc** is a quantum-safe identity, seeded on a real quantum computer. The name is the handle, and inside it sit a Falcon wallet, a Falcon signing key, an optional multisig and the quantum proof of where it came from. Each ID is a Metaplex NFT.
+**alice.quantum** or **alice.pqc** is a quantum-safe identity, seeded on a real quantum computer. The name is the handle. Inside it sit an ML-DSA-44 wallet, an optional multisig and the quantum proof of where the seed came from. Each ID is an ERC-721.
 
-| Field     | Value                |
-| --------- | -------------------- |
-| NFT       | Metaplex Core        |
-| Wallet    | Falcon smart account |
-| Signature | Falcon-512           |
-| Multisig  | 2-of-3 post-quantum  |
-| Seed      | Real QPU run         |
-| Proof     | QPU receipt · slot   |
-| Price     | 0.5 SOL              |
-| Renewal   | SAME AS MINT         |
+The name contract is **not deployed yet**. The app at [id.nexq.pro](https://id.nexq.pro/) connects a wallet on BNB Smart Chain testnet and checks a name. It does not send a mint.
+
+| Field | Value |
+| --- | --- |
+| NFT | ERC-721 |
+| Wallet | ERC-4337 account |
+| Signature | ML-DSA-44, checked at `0x71` |
+| Multisig | M-of-N ML-DSA-44 keys |
+| Seed | Real QPU run |
+| Proof | QPU receipt |
+| Price | Set when the name contract is deployed |
 
 ## Seeded via real quantum hardware
 
 * Every ID is seeded on a real quantum computer, through IBM Quantum or Amazon Braket.
 * QPU bits are mixed with randomness from your own device, so no one else, nexq included, can compute your key.
-* The QPU job is recorded on Solana with a nexq proof receipt (hashes only), linked from the ID.
+* The QPU job is recorded with a nexq proof receipt (hashes only), linked from the ID. That receipt contract is not deployed on BSC yet.
 
-Security comes from Falcon-512. The QPU gives each ID its origin and a public, auditable record of it. See [Hardware](../hardware.md).
+Security comes from ML-DSA-44. The QPU gives each ID its origin and a public record of it. See [Hardware](hardware.md) and [How ML-DSA-44 works](how-falcon-512-works.md).
 
-## Six parts, one name
+## What you can do with a name
 
-| Part              | What it is                                                                                                                                                                    |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **The name**      | alice.quantum or alice.pqc, a child name under roots nexq holds in the Solana Name Service. Each ID is also a Metaplex Core NFT, so it shows up in wallets and can be traded. |
-| **nexq Wallet**   | SOL and tokens sent to the ID land in a Falcon-512 smart account. One Falcon signature runs any instruction.                                                                  |
-| **Signature**     | The ID holds the owner's Falcon-512 key, registered once on-chain, so any program can check a post-quantum signature from that name.                                          |
-| **nexq Multisig** | Optional M-of-N post-quantum keys, for example 2-of-3 across phone, laptop and guardian, for teams and DAO treasuries.                                                        |
-| **Quantum proof** | The nexq proof receipt of the real QPU job that seeded the ID, plus the registration slot that proves the key existed before Q-Day.                                           |
-| **Records**       | SOL address, post-quantum key commitment, ML-KEM key for encrypted messages, and an avatar drawn from the QPU shots.                                                          |
+| Action | How |
+| --- | --- |
+| Receive BNB and tokens | They land in the name's account |
+| Spend | Sign with the ML-DSA-44 key. A bundler pays gas |
+| Team treasury | `dao.quantum` with a 2-of-3 multisig |
+| Encrypted messages | Others look up the ML-KEM key |
+| Sell the name | Transfer the ERC-721 with an ML-DSA-44 signature from the current owner |
 
-## What you can do with an ID
+A plain ERC-721 transfer needs only ECDSA, so on Q-Day an attacker could take the name even if the wallet is safe. The name contract approves a transfer only after a valid ML-DSA-44 signature from the current owner.
 
-| Action                     | How                                                                    |
-| -------------------------- | ---------------------------------------------------------------------- |
-| Receive SOL and tokens     | Send to alice.quantum; it lands in the nexq Wallet                     |
-| Spend                      | Sign with your Falcon key; a relayer pays the fee                      |
-| Run a team treasury        | dao.quantum with a 2-of-3 post-quantum multisig                        |
-| Get encrypted messages     | Others look up your ML-KEM key                                         |
-| Prove you're quantum-ready | "Registered before slot X with a PQ key", checkable by any program     |
-| Sell the name              | Transfer the NFT, with a post-quantum signature from the current owner |
+## Limits
 
-## The hard part: a quantum-safe NFT
-
-A plain NFT transfer needs only Ed25519, so on Q-Day an attacker could take the name even if the wallet is safe. Quantum IDs gate transfers with a Metaplex Core plugin: a transfer is approved only after a valid post-quantum signature from the current owner.
-
-Before Q-Day, marketplace sales use a hybrid path (Ed25519 and a post-quantum signature). In Q-Day mode only the post-quantum path works.
-
-## Honest limits
-
-* Names resolve through the nexq app and SDK first; other wallets need to add the resolver.
-* .quantum and .pqc are roots in the Solana Name Service, not official SNS top-level domains.
-* Fees still need an ordinary Ed25519 payer (the relayer), which never controls funds.
-
-## Related
-
-[nexq Wallet](wallet.md) · [nexq Multisig](multisig.md) · [nexq Messages](messages.md) · [All products](README.md)
+* Names resolve through the nexq app and SDK first.
+* `.quantum` and `.pqc` are nexq names, not DNS.
+* Gas is paid by a bundler, or by the account. The bundler's ECDSA signature cannot spend the funds.

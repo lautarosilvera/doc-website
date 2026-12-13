@@ -8,11 +8,11 @@ agentTools:
 
 <br />
 
-**Status:** On devnet · **Group:** Quantum infrastructure
+**Status:** Designed for BSC testnet · **Group:** Quantum infrastructure
 
 ## Randomness measured on a real quantum computer.
 
-Random bits from qubit measurements on real QPUs, delivered to Solana with commit-reveal. Every job leaves a public record: circuit hash, backend, job ID and result hash, so anyone can audit where a value came from.
+Random bits from qubit measurements on real QPUs, delivered to BSC with commit-reveal. Every job leaves a public record: circuit hash, backend, job ID and result hash, so anyone can audit where a value came from. The receipt contract is not deployed yet. The first IBM run was recorded on the earlier Solana deployment.
 
 ## How it works: from QPU to your program
 

@@ -4,15 +4,15 @@ agentTools:
   projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
-# solana-qsim
+# qsim
 
 #
 
-**Status:** On devnet · open source · **Group:** Quantum infrastructure
+**Status:** Rust reference open source · BSC contract not deployed · **Group:** Quantum infrastructure
 
-## Quantum circuits, simulated inside a Solana program.
+## Quantum circuits, scored against the ideal result.
 
-A Solana program can't trust a quantum computer's result: a relayer just posts some numbers. solana-qsim lets the program run the same small circuit itself, exactly, and score the QPU's result against it.
+A contract can't trust a quantum computer's result: a relayer just posts some numbers. qsim runs the same small circuit and scores the QPU's result against it. The Rust crate in `program/` is the reference. The BSC contract is not deployed yet. The numbers below were measured on the earlier Solana deployment.
 
 | Qubits in one transaction | Qubits across transactions | Score a real GHZ-5 result |
 | ------------------------- | -------------------------- | ------------------------- |

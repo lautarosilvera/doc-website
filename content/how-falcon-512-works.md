@@ -1,93 +1,74 @@
 ---
-updatedAt: 2026-11-02T07:54:16.000Z
+updatedAt: 2026-12-13T07:30:00.000Z
 agentTools:
   projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
-# How Falcon-512 works
+# How ML-DSA-44 works
 
 <br />
 
-This page explains why Quantum IDs use Falcon-512 instead of the keys normal Solana wallets use, and where the quantum computer comes in.
+Quantum IDs and nexq accounts use **ML-DSA-44**, the signature BSC is adding precompiles for. This page is why, and where the quantum computer comes in.
 
-## The problem: today's wallet keys and quantum computers
+## The problem: ECDSA and quantum computers
 
-Every Solana wallet (Phantom, Solflare, Backpack…) uses **Ed25519** keys. Your wallet address *is* your public key, so it's visible to everyone, all the time.
+A normal BSC account uses **ECDSA**. The address is derived from that public key, and once you send a transaction the key material is public forever.
 
-Ed25519 is safe against today's computers. A large enough quantum computer running **Shor's algorithm** could work out a private key from its public key, though. Then anyone could sign for that wallet. The day this becomes possible is often called **Q-Day**. Nobody knows when it will come, but once it does, every address that has ever been used is exposed at once.
+ECDSA is safe against today's computers. A large enough quantum computer running **Shor's algorithm** recovers the private key from the public key. The day that becomes practical is often called **Q-Day**. Nobody knows when. After it, every address that has revealed its key is exposed at once.
 
-## The answer: post-quantum signatures
+## The answer: ML-DSA-44
 
-**Falcon** is a digital signature scheme designed to stay secure against quantum computers. It was chosen by NIST, the US standards institute, in its post-quantum cryptography competition, and NIST is standardizing it as **FN-DSA**.
+**ML-DSA-44** is the lattice signature in FIPS 204. It is the general-purpose default in BNB Chain's post-quantum wallet demo.
 
-Instead of elliptic curves, Falcon is built on **lattices**: grids of points in hundreds of dimensions. Signing means finding a short vector close to a target point, which is easy with the secret key and, as far as anyone knows, infeasible without it, for normal and quantum computers alike. Shor's algorithm doesn't help against it.
+* Signatures are about **2.4 KB**.
+* The public key is **1,312 bytes**. The account stores a **hash** of it. The full key travels with the user operation.
+* Verification is precompile **`0x71`**, at **10,000 gas**. Doing the same check in ordinary bytecode is far more expensive.
+* A result of `1` is the only accept. A bad length, encoding or signature returns `0` and does not revert.
 
-**Falcon-512** is the version Quantum IDs use. It targets NIST's security level 1, comparable to AES-128.
+**SLH-DSA-SHA2-128s** (FIPS 205) is the conservative option. Its security rests on SHA-256. Signatures are about **7.9 KB**, and precompile **`0x72`** costs **60,000 gas**. nexq accounts default to ML-DSA-44.
 
-## Ed25519 vs Falcon-512
+## ECDSA vs ML-DSA-44
 
-|                                  | Ed25519                                                  | Falcon-512                                            |
-| -------------------------------- | -------------------------------------------------------- | ----------------------------------------------------- |
-| Used by                          | Every normal Solana wallet: Phantom, Solflare, Backpack… | Quantum ID wallets and your Quantum Vault             |
-| Built on                         | Elliptic curves (Curve25519)                             | Lattices (NTRU lattices)                              |
-| Public key                       | 32 bytes (your wallet address)                           | 897 bytes, stored once on Solana                      |
-| Secret key                       | 32 bytes                                                 | 1,281 bytes                                           |
-| Signature                        | 64 bytes                                                 | Up to 666 bytes                                       |
-| Standard                         | RFC 8032 (2017)                                          | Chosen by NIST in 2022, being standardized as FN-DSA  |
-| Against a large quantum computer | Broken by Shor's algorithm                               | No known attack                                       |
-| Checked on Solana                | By every validator, for every transaction                | By the qpt program, for each Falcon action            |
-| Key made from                    | Your wallet app's randomness                             | Quantum-computer randomness mixed with your browser's |
-| Job in Quantum IDs               | Pays fees and holds the ID NFTs                          | Controls the funds in ID wallets and the Vault        |
+| | ECDSA | ML-DSA-44 |
+| --- | --- | --- |
+| Used by | Normal BSC wallets | nexq Wallet and nexq Vault |
+| Built on | Elliptic curves | Lattices (FIPS 204) |
+| Against a large quantum computer | Broken by Shor's algorithm | No known attack of that kind |
+| Checked by | Every BSC validator, for a normal transaction | Precompile `0x71`, when the account asks |
+| Where the key lives | The account and the key are one thing | The account is a contract. The key is separate. |
+| Key made from | The wallet's randomness | Quantum-computer randomness mixed with the browser's |
 
-### Why Falcon fits Solana
+## Two signatures, two jobs
 
-Post-quantum signatures are much bigger than Ed25519 signatures, and a Solana transaction is limited to 1,232 bytes. Of the schemes NIST picked, Falcon has the smallest signatures, so one fits in a single transaction with room to spare.
+An ERC-4337 bundle has two signatures:
 
-Your 897-byte public key is stored once on Solana, when you activate your key. After that, each transaction only carries the signature.
+1. The **bundler** signs the outer transaction with ECDSA. That only submits the bundle and pays gas.
+2. The **user** signs the user operation with ML-DSA-44. That is what can move BNB or tokens.
 
-## How Quantum IDs use Falcon
+A stolen bundler key cannot spend the account. An ECDSA admin key, upgrade path or recovery module left on the account would. After the Q-Day switch, that path is gone.
 
-### 1. Your key starts with quantum randomness
+The hash the user signs comes from `EntryPoint.getUserOpHash()`. It covers the call, the gas fields, the chain id and the EntryPoint, so the signature cannot be replayed on another chain. Gas is estimated first, then the operation is signed. Changing a gas field after signing invalidates the signature.
 
-A key is only as strong as the randomness it's made from. Quantum IDs take that randomness from a quantum computer:
+## How a Quantum ID uses the key
 
-* nexq runs jobs on real quantum hardware (currently Rigetti's Cepheus-1-108Q, through Amazon Braket; IBM Quantum is also supported). Measuring qubits produces random bits.
-* Each key gets its own 1,024 bits, which are never given to anyone else.
-* Each job is recorded on Solana with a **receipt** (hashes only), so anyone can see that a key's seed came from a recorded quantum-computer job. Your ID's NFT links to that receipt once it's activated.
+### 1. The key starts with quantum randomness
 
-### 2. The key is made in your browser
+A key is only as strong as the randomness it is made from.
 
-Your browser mixes the quantum bits with 32 random bytes of its own and generates your Falcon-512 key from the mix. nexq knows the quantum bits it sent you but never sees your browser's bytes, so nobody else can compute your key. The secret key stays in your browser. The page only ever uploads the public key, when you activate it on Solana.
+* nexq runs jobs on real quantum hardware (Rigetti through Amazon Braket, and IBM Quantum). Measuring qubits produces random bits.
+* The browser mixes those bits with its own randomness and generates the ML-DSA-44 key. nexq never sees the browser's bytes, so nobody else can compute the key.
+* The job is recorded with a **receipt** (hashes only), linked from the ID.
 
-### 3. Solana checks every Falcon signature
+### 2. The account checks every spend
 
-Every Falcon action works the same way: a payment, a sale listing, a profile update or a claim.
+1. The browser signs the user operation hash.
+2. The account checks that the supplied public key matches the stored hash.
+3. The account calls precompile `0x71`. If the result is `1`, the call runs. The nonce moves, so that signature cannot be used again.
 
-1. Your browser signs a message describing exactly what you approve, such as "send 0.5 SOL from alice.quantum's wallet to this address". The message also includes a counter and an expiry about a minute ahead.
-2. A Solana program checks the signature against your public key stored on-chain.
-3. If it's valid, the action runs exactly as signed. The counter moves on, so that signature can never be used again.
-
-The ID wallets and the Quantum Vault have no private key that could be stolen. Only these programs can move their funds, and only with a valid Falcon signature.
+The address can be known before the contract exists. The factory computes it with CREATE2.
 
 ## What the quantum computer does and doesn't do
 
-* **The protection against quantum attacks comes from Falcon itself.** The quantum computer provides high-quality randomness with a public receipt. It isn't what makes the key quantum-resistant.
-* **Your normal wallet is still Ed25519.** It pays the fees and holds the ID NFTs. Quantum IDs keep your funds safe even if that key is broken one day:
-  * ID wallets never accept the normal wallet key.
-  * If someone moves your NFT without a Falcon listing, a safety lock of about 7 days gives your Falcon key time to move the funds ([details](06-renew-sell-and-transfer.md#transfer-without-a-sale-advanced)).
-  * **Q-Day protection** makes your Quantum Vault Falcon-only for good ([details](03-falcon-wallets.md#q-day-protection)).
-* **Quantum IDs is in Beta.** Start with small amounts.
-
-## Words used in these docs
-
-| Word           | Meaning                                                                                            |
-| -------------- | -------------------------------------------------------------------------------------------------- |
-| Falcon key     | Your Falcon-512 key pair. The secret half signs, and the public half is stored on Solana.          |
-| QPU            | Quantum processing unit, a quantum computer's processor                                            |
-| Quantum seed   | The 1,024 random bits from a quantum computer that your key starts from                            |
-| Receipt        | The on-chain record of the quantum-computer job a seed came from                                   |
-| Quantum Vault  | A wallet only your Falcon key can control (and your normal key too, until Q-Day protection is on)  |
-| ID wallet      | The wallet that belongs to one Quantum ID                                                          |
-| Falcon listing | Putting an ID up for sale with your Falcon key, which freezes its wallet so buyers are safe        |
-| Safety lock    | The wait of about 7 days before someone who got an ID without a Falcon listing controls its wallet |
-| Q-Day          | The day quantum computers can break today's wallet keys                                            |
+* **The protection against quantum attacks comes from ML-DSA-44.** The quantum computer provides randomness and a public receipt. It is not what makes the signature quantum-resistant.
+* **A normal ECDSA wallet is still how gas can be paid**, when a bundler is not used. It does not spend a Q-Day account.
+* **The BSC contracts for names, receipts and the account are not deployed yet.** The precompile addresses are the ones in BEP-736 and the BNB Chain wallet demo.

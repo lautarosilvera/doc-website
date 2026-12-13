@@ -37,29 +37,27 @@ If you do not agree to these Terms, do not use the Services.
 
 ### 2. The Services
 
-2.1. nexq connects real quantum computers to the Solana blockchain. The Services include the following products, with their status as of the date above:
+2.1. nexq connects real quantum computers to BNB Smart Chain. Accounts use ML-DSA-44 inside an ERC-4337 smart account, checked by the BSC precompile at `0x71`. An earlier Solana deployment still exists and is described where a page says so. The Services include the following products, with their status as of 13 December 2026:
 
-| Product                                        | What it is                                                                                                                                   | Status                                       |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **Quantum ID / .Quantum Domains** (`.quantum`) | Names on Solana. Each is an SPL Name Service subdomain and a Metaplex Core NFT, with its own name wallet                                     | Live on Solana mainnet                       |
-| **Quantum ID** (`.pqc`)                        | The same kind of names under the `pqc` root                                                                                                  | Solana devnet                                |
-| **nexq Wallet**                                | A Falcon-512 smart account (the **Quantum Vault** in the `.quantum` app): one Falcon signature authorizes any Solana instruction             | Mainnet (inside .Quantum Domains) and devnet |
-| **nexq Vault**                                 | Falcon-512 custody with an optional, irreversible **Q-Day protection** switch                                                                | Mainnet (inside .Quantum Domains) and devnet |
-| **nexq RNG** (`qentropy`)                      | Quantum-seeded commit-reveal randomness for Solana programs                                                                                  | Devnet                                       |
-| **solana-qsim** (`qsim`)                       | On-chain checks of quantum-computer results                                                                                                  | Devnet; open source                          |
-| **nexq proof receipts** (`qproof`)             | Receipts for quantum-computer jobs                                                                                                           | Mainnet and devnet                           |
-| **nexq relayer**                               | Hands out quantum-computer seed material for new keys and, where offered, submits transactions and pays network fees for you                 | Mainnet (seed material only) and devnet      |
-| **nexq Explorer and websites**                 | Read-only views of on-chain data and product information                                                                                     | Live                                         |
-| **Quantum Gateway**                            | Running circuits on real quantum computers from a Solana wallet, paid through on-chain escrow                                                | In design                                    |
-| **nexq Multisig, nexq Messages, nexq Lab**     | M-of-N post-quantum treasuries; post-quantum encrypted messages between wallets; the NEXQ protocol on a real quantum computer                | Planned                                      |
-| **nexq SDK, scan, migrate, recovery, drop**    | Developer packages; exposed-key checks; moving funds into a nexq Vault; backup and time-locked recovery; post-quantum encrypted file sharing | Planned                                      |
-| **EVM**                                        | The same post-quantum design for EVM accounts, built on the Daisugi test network                                                             | In development (test network only)           |
+| Product                                        | What it is                                                                                                              | Status                                      |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| **Quantum ID** (`.quantum`, `.pqc`)            | A name as an ERC-721 with its own ERC-4337 account                                                                     | Designed for BSC testnet. Not deployed      |
+| **nexq Wallet**                                | An ERC-4337 account. One ML-DSA-44 signature authorizes a call. A bundler submits and cannot spend                     | Designed for BSC testnet. Not deployed      |
+| **nexq Vault**                                 | ML-DSA-44 custody with an optional, irreversible **Q-Day protection** switch                                           | Designed for BSC testnet. Not deployed      |
+| **nexq RNG** (`qentropy`)                      | Quantum-seeded commit-reveal randomness for BSC contracts                                                              | Not deployed                                |
+| **qsim**                                       | On-chain checks of quantum-computer results. The Rust reference is open source                                         | Rust reference only. BSC contract not deployed |
+| **nexq proof receipts** (`qproof`)             | Receipts for quantum-computer jobs                                                                                     | Not deployed on BSC                         |
+| **Bundler**                                    | Submits user operations and may pay gas. Its ECDSA signature cannot spend the account                                  | Not offered yet                             |
+| **nexq Explorer and websites**                 | The explorer still reads the earlier Solana record. The sites describe the BSC design                                  | Live                                        |
+| **Quantum Gateway**                            | Running circuits on real quantum computers from a BSC wallet, paid through on-chain escrow                             | In design                                   |
+| **nexq Multisig, nexq Messages, nexq Lab**     | M-of-N ML-DSA-44 treasuries; post-quantum encrypted messages; the NEXQ protocol on a real quantum computer             | Planned                                     |
+| **nexq SDK, scan, migrate, recovery, drop**    | Developer packages; exposed-key checks; moving funds into a nexq Vault; backup and time-locked recovery; encrypted files | Planned                                   |
 
 2.1a. **Planned and in-design products are not available yet.** Descriptions on our websites show intended features, which may change or never launch. When a product launches, it is covered by these Terms, plus any additional terms we publish for it.
 
-2.1b. **Third-party networks.** EVM work runs on Daisugi and other networks operated by third parties. Their rules and availability are outside our control.
+2.1b. **Third-party networks.** BSC testnet and mainnet are operated by third parties. Their rules, precompiles and availability are outside our control. The earlier Solana programs are a previous deployment, not the current contracts.
 
-2.2. Some Services run on **Solana devnet**, a test network. Devnet tokens, names and accounts have **no monetary value** and may be reset or removed at any time.
+2.2. Work in progress runs on **BNB Smart Chain testnet** (chain id 97). Testnet BNB, names and accounts have **no monetary value** and may be reset or removed at any time. The signature precompiles are not on public testnet yet. BNB Chain has aimed that at about January 2027.
 
 2.3. The Services are in **Beta**. Features, fees and availability may change. Start with small amounts.
 
@@ -217,11 +215,11 @@ They have been tested but may contain bugs or vulnerabilities that cause the los
 
 ### 10. The $NEXQ Token
 
-10.1. **What it is.** $NEXQ is the token of the nexq ecosystem: a Token-2022 token on Solana with a fixed supply of 1 billion, intended for use across nexq's products.
+10.1. **What it is.** $NEXQ is the token of the nexq ecosystem: a BEP-20 on BNB Smart Chain with a fixed supply of 1 billion, intended for use across nexq's products. The BSC mint is not deployed. The previous Solana Token-2022 mint was `HuNvBLyLx2CTyGpYcm7f1xSNnzWQVsy6hU9N7NY4pump`. That mint is not the BSC token.
 
 Its allocation, vesting, liquidity lock and launch plan are published on our [Tokenomics page](https://nexq.pro/tokenomics). They may change before launch; the page in force at the time governs.
 
-10.2. **Presale and launch platforms.** The presale runs on the Solrocket launchpad, and the launch on Raydium. Liquidity and vesting locks use Streamflow. These platforms are operated by third parties under their own terms. We are not responsible for their operation, availability, fees or security.
+10.2. **Presale and launch platforms.** $NEXQ launches on Flap and Four.meme. Liquidity is locked for 2 years on PinkSale. The mint is not deployed, so no sale is live. These platforms are operated by third parties under their own terms. We are not responsible for their operation, availability, fees or security.
 
 10.3. **Not an investment.** $NEXQ is offered as a utility token for the nexq ecosystem. Buying, holding or receiving it:
 
@@ -240,7 +238,7 @@ We make **no promise** that the token will have value, liquidity, a listing on a
 
 10.6. **No refunds.** Presale purchases and token transactions are final and non-refundable, except where we expressly state otherwise or where the law requires.
 
-10.7. **Fake tokens and scams.** Only token and contract addresses announced on our official channels ([nexq.pro](https://nexq.pro), [x.com/NexqPro](https://x.com/NexqPro) and [t.me/nexqpro](https://t.me/nexqpro)) are ours. We will never ask for your private keys or seed phrase.
+10.7. **Fake tokens and scams.** The only official $NEXQ mint is `HuNvBLyLx2CTyGpYcm7f1xSNnzWQVsy6hU9N7NY4pump`. Any other token using the name is not ours. Confirm it on [nexq.pro](https://nexq.pro), [x.com/nexqpro](https://x.com/nexqpro) and [t.me/nexqpro](https://t.me/nexqpro). We will never ask for your private keys or seed phrase.
 
 ***
 
@@ -347,4 +345,4 @@ You agree to indemnify, defend and hold harmless nexq and its founders, contribu
 
 ### Contact
 
-For questions about these Terms, reach out to us on [X](https://x.com/NexqPro). Official channels: [nexq.pro](https://nexq.pro), [x.com/NexqPro](https://x.com/NexqPro) and [t.me/nexqpro](https://t.me/nexqpro).
+For questions about these Terms, reach out to us on [X](https://x.com/nexqpro). Official channels: [nexq.pro](https://nexq.pro), [x.com/nexqpro](https://x.com/nexqpro) and [t.me/nexqpro](https://t.me/nexqpro).

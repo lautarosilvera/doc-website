@@ -4,6 +4,8 @@ agentTools:
   projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
+> **Chain.** nexq accounts are moving to BNB Smart Chain testnet. The signature is ML-DSA-44, checked by precompile `0x71`, inside an ERC-4337 account. A bundler submits the transaction and cannot spend the funds. The steps below describe the earlier Solana deployment. They are not the BSC flow, and those program addresses are not BSC contracts.
+
 # nexq Multisig
 
 <br />

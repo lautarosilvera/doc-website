@@ -8,9 +8,9 @@ agentTools:
 
 #
 
-## Quantum circuits run on real QPUs. Results are settled on Solana.
+## Quantum circuits run on real QPUs. Results are settled on BSC.
 
-Quantum circuits run on real QPUs, and Solana coordinates, pays, checks and records the results, fast and at low cost.
+Quantum circuits run on real QPUs, and BNB Smart Chain coordinates, pays, checks and records the results.
 
 ## Architecture: from circuit to settlement
 
@@ -18,10 +18,10 @@ Quantum circuits run on real QPUs, and Solana coordinates, pays, checks and reco
 | ------------------------ | ---------------------------------------------------------- | ----------------- |
 | Ket / Libket (Rust)      | Design circuits and simulate them on KBW                   | OpenQASM export ↓ |
 | Cloud QPUs               | Real cloud quantum processors run the circuits             | Results ↓         |
-| Rust oracle / relayer    | Libket, cloud QPU APIs and an Anchor client; signs results | Transactions ↓    |
-| Solana programs (Anchor) | Store, verify, sift, compute QBER and pay out              | —                 |
+| Rust oracle / relayer    | Libket, cloud QPU APIs and a BSC client; signs results     | Transactions ↓    |
+| BSC contracts            | Store receipts, verify signatures, sift, compute QBER and pay out | —          |
 
-## Solana ↔ QPU bridge: how a job flows
+## BSC ↔ QPU bridge: how a job flows
 
 1. **Request.** A user or program creates a JobRequest with circuit type, parameters, shots and fee.
 2. **Execute.** The relayer watches events, builds the Ket circuit and submits it to a QPU.
@@ -37,57 +37,51 @@ Quantum circuits run on real QPUs, and Solana coordinates, pays, checks and reco
 * Commit-reveal for every random value
 * Simulator results always clearly labeled
 
-## Quantum-proof custody: funds that only move with a Falcon signature
+## Quantum-proof custody: funds that only move with an ML-DSA-44 signature
 
-nexq adds post-quantum custody to Solana at the app level, today: Falcon-512 signatures checked by a Solana program, with no protocol change needed.
+nexq adds post-quantum custody on BSC with an ERC-4337 account. ML-DSA-44 signatures are checked by precompile `0x71`. ECDSA accounts that have not moved stay as they are.
 
-* **Quantum Proof Table.** Each owner's 897-byte Falcon key is stored on-chain once, with its QPU receipt and registration slot. After that, a transaction carries only the 666-byte signature.
-* **Irreversible Q-Day switch.** Once the owner turns it on, the Ed25519 key can no longer move funds, even if it leaks. Only a Falcon signature, verified on-chain, can.
-* **Throwaway fee payer.** A relayer pays the fee and never controls funds. The Falcon signature binds the destination, amount, nonce and expiry, so it can't be redirected or replayed.
+* **Key hash.** The account stores a hash of the 1,312-byte ML-DSA-44 public key and the QPU receipt. The full key and the ~2.4 KB signature travel with the user operation.
+* **Irreversible Q-Day switch.** Once the owner turns it on, an ECDSA key can no longer move funds, even if it leaks. Only an ML-DSA-44 signature, verified by precompile `0x71`, can.
+* **Bundler.** A bundler pays gas and never controls funds. The signature covers the user operation hash, including the chain id and the EntryPoint, so it cannot be replayed on another chain.
 
-See [nexq Vault](products/vault.md) and [nexq Wallet](products/wallet.md).
+See [nexq Vault](nexq-vault.md) and [nexq Wallet](nexq-wallet.md).
 
-## For Ethereum developers: Ethereum concepts → Solana equivalents
+## What the BSC account uses
 
-| Ethereum                | Solana                                                                       |
-| ----------------------- | ---------------------------------------------------------------------------- |
-| ERC-4337 smart account  | PDA vault owned by your program                                              |
-| EntryPoint              | Your vault program                                                           |
-| Bundler / paymaster     | Relayer / fee-payer service                                                  |
-| Frame transactions      | Verify instruction + execute instruction (Instructions sysvar introspection) |
-| Native PQ signatures    | Would need a new precompile via a SIMD proposal                              |
-| LeanSPHINCS aggregation | One STARK proof verified on-chain (research stage)                           |
-| Daisugi testnet         | Solana devnet + nexq programs, relayer and explorer pages                    |
+| Piece | On BSC |
+| --- | --- |
+| ML-DSA-44 | Default signature, FIPS 204, about 2.4 KB |
+| SLH-DSA-SHA2-128s | Conservative option, FIPS 205, about 7.9 KB |
+| Precompile `0x71` | Verifies ML-DSA-44 in 10,000 gas |
+| Precompile `0x72` | Verifies SLH-DSA-SHA2-128s in 60,000 gas |
+| ERC-4337 account | Holds funds and chooses the signature rule |
+| Bundler | Submits with ECDSA and cannot spend the funds |
+| BSC testnet | Chain id 97 |
 
-## Falcon smart account: one signature, any instruction
+## ML-DSA-44 smart account: one signature, any call
 
-* Each registered Falcon key controls a smart wallet that holds SOL and owns token accounts
-* One Falcon-512 signature runs any instructions: SOL and SPL transfers, memos, other programs
-* The signature covers the exact instructions, a nonce and an expiry slot
-* Fits one transaction: SOL + memo in 335k CU, an SPL transfer in 304k CU
+* Each ML-DSA-44 key controls an ERC-4337 account that holds BNB and BEP-20 tokens
+* One ML-DSA-44 signature authorizes a call
+* The signature covers the user operation hash, the chain id and the nonce
+* Precompile `0x71` checks it in 10,000 gas
 
-> **Quantum IDs:** .quantum and .pqc names, seeded via real QPUs, put a Falcon wallet, multisig and quantum proof behind a readable name. See [Quantum ID](products/quantum-id.md).
+> **Quantum IDs:** .quantum and .pqc names, seeded via real QPUs, put an ML-DSA-44 wallet, multisig and quantum proof behind a readable name. See [Quantum ID](quantum-id.md).
 
-## Alpenglow: faster Solana, made quantum-safer by nexq
+## BEP-736: native post-quantum checks on BSC
 
-Alpenglow activated on Solana mainnet at epoch 1064 (around October 21, 2026). Faster finality makes post-quantum custody on Solana even more practical.
+BEP-736 is phase 0 of BEP-713. It adds precompiles so a smart account can verify a post-quantum signature without doing the math in bytecode. BSC testnet availability is aimed at about January 2027. No mainnet date is set. A May 2026 study that replaced ECDSA everywhere grew transactions from about 110 bytes to about 2.5 KB and cut throughput about 40–50%, which is why this phase is opt-in. Phases 1–3 (node traffic, same-address keys, consensus) are on the [Roadmap](roadmap.md). New L1 Devnet-3, scheduled for 14 December 2026, is where BSC tries the same-address key before a BSC hardfork.
 
-| Finality before | Alpenglow target | Speed-up |
-| --------------- | ---------------- | -------- |
-| \~12.8 s        | \~150 ms         | ≈85×     |
+| ML-DSA-44 | SLH-DSA-SHA2-128s | ML-DSA-44 signature |
+| --- | --- | --- |
+| 10,000 gas | 60,000 gas | ~2.4 KB |
 
-**What it helps**
+**What it gives nexq**
 
-* Practical multi-transaction PQ signatures
-* Faster commit-reveal finality for rng
-* A near-real-time classical channel for the NEXQ lab
-
-**What nexq adds**
-
-* Falcon-512 vaults and smart accounts
-* An irreversible Q-Day switch for every vault
+* ERC-4337 accounts that call precompile `0x71`
+* An irreversible Q-Day switch that drops any ECDSA path
 * Quantum IDs with post-quantum multisig
-* QPU randomness and on-chain checks of quantum results
+* QPU receipts and a circuit scorer on BSC, once those contracts are deployed
 
 ## Quantum stack: built on Ket
 

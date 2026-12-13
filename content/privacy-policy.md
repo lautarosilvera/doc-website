@@ -4,6 +4,8 @@ agentTools:
   projectIndex: https://docs.nexq.pro/llms.txt
 ---
 
+> **Chain.** nexq accounts are moving to BNB Smart Chain testnet. The signature is ML-DSA-44, checked by precompile `0x71`, inside an ERC-4337 account. A bundler submits the transaction and cannot spend the funds. Where this policy still names Solana or Falcon, that describes the earlier deployment.
+
 # Privacy Policy
 
 <br />
@@ -87,9 +89,9 @@ We cannot delete, change or hide on-chain data.
 
 #### 1.8. $NEXQ Token Presale and Distribution
 
-The $NEXQ presale runs on the **Solrocket** launchpad, and trading launches on **Raydium**; both are third-party platforms. If you take part, we receive your **public wallet address** and the **amounts** you contributed, through the launchpad or the blockchain. We use them only to distribute tokens (for example the presale airdrop) and to apply vesting.
+$NEXQ launches on **Flap** and **Four.meme**. Liquidity is locked on **PinkSale**. The mint is not deployed, so no sale is live. If you take part once a sale is open, we receive your **public wallet address** and the **amounts**, and we use them only to distribute tokens and to apply vesting.
 
-The launchpad may collect more information under its own privacy policy. Token transactions, balances and vesting schedules (for example on Streamflow) are public on the blockchain.
+The launchpad may collect more information under its own privacy policy. Token transactions, balances and vesting schedules on PinkSale are public on BNB Smart Chain.
 
 #### 1.9. Developer Tools and Open Source
 
@@ -139,7 +141,7 @@ Parts of the Services rely on third parties, which process data under their own 
 | **Wallet providers** (Phantom, Solflare and others)               | Connecting your wallet and signing                      | Governed by your wallet provider                                                                                                                                                                                                                                                                    |
 | **NFT marketplaces and explorers**                                | Displaying and trading names                            | Public on-chain data                                                                                                                                                                                                                                                                                |
 | **Hosting provider**                                              | Serving our websites and APIs                           | Standard web server logs                                                                                                                                                                                                                                                                            |
-| **Solrocket, Raydium, Streamflow**                                | $NEXQ presale, trading, and liquidity and vesting locks | Wallet addresses and amounts; governed by each platform's own policy                                                                                                                                                                                                                                |
+| **Flap, Four.meme, PinkSale**                                      | $NEXQ launch and the liquidity lock                     | Wallet addresses and amounts, once a sale is live. Governed by each platform's own policy. None is live while the mint is undeployed.                                                                                            |
 | **Daisugi and other EVM networks** (when our EVM accounts launch) | Running post-quantum EVM accounts                       | Public addresses and transactions on those networks                                                                                                                                                                                                                                                 |
 
 **Quantum computer providers** (Amazon Braket and Rigetti, IBM Quantum) run our circuits. Today **no user data is sent to them**: our quantum jobs contain only circuits and measurement settings. When the Quantum Gateway launches, the circuits you submit through it will be sent to the provider you choose (see section 1.10).
@@ -215,4 +217,4 @@ We may update this Privacy Policy at any time. Changes take effect when the upda
 
 ### 10. Contact
 
-For privacy questions or data requests, reach out to us on [X](https://x.com/NexqPro). See also our [Terms and Conditions](https://docs.nexq.pro/#/terms-and-conditions).
+For privacy questions or data requests, reach out to us on [X](https://x.com/nexqpro). See also our [Terms and Conditions](https://docs.nexq.pro/#/terms-and-conditions).

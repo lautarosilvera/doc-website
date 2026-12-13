@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-10-28T21:11:45.000Z
+updatedAt: 2026-12-13T07:30:00.000Z
 agentTools:
   projectIndex: https://docs.nexq.pro/llms.txt
 ---
@@ -8,44 +8,37 @@ agentTools:
 
 #
 
-**Status:** On devnet · **Group:** Identity & security
+**Status:** Designed for BSC testnet · **Group:** Identity & security
 
-## One Falcon-512 signature, any instruction.
+## One ML-DSA-44 signature, any call.
 
-nexq Wallet is a smart account on Solana controlled by a Falcon-512 key. It holds SOL, owns token accounts and calls other programs, and one Falcon signature authorises a whole transaction.
+nexq Wallet is an ERC-4337 account on BNB Smart Chain controlled by an ML-DSA-44 key. It holds BNB and BEP-20 tokens. One ML-DSA-44 signature authorizes a call. A bundler submits it and pays gas.
 
-## How it works: a smart account behind every registered key
+The account contract is **not deployed yet**.
 
-* **Bound to the exact instructions.** The Falcon key signs the program, entry, nonce, expiry slot and a sha256 of every program ID, account, flag and data byte. A relayer can't change the recipient, the amount, the order or the expiry, and can't replay.
-* **Safe by default.** The wallet can't call the vault program itself, requests expire after about a minute, and bad account indices fail cleanly.
-* **Fits one transaction.** One 666-byte signature leaves room for a SOL transfer plus a memo, or one SPL token transfer. Bigger calls will use address lookup tables.
+## How it works
 
-## Cost per transaction (measured on devnet)
+* **Bound to the user operation.** The key signs the hash from `EntryPoint.getUserOpHash`. That covers the call, the gas fields, the chain id and the EntryPoint. Changing any of them after signing makes the signature invalid.
+* **Checked by the chain.** The account accepts the operation only when the supplied public key matches the stored hash and precompile `0x71` returns `1`. The nonce stops a replay.
+* **The bundler cannot spend.** Its ECDSA signature only submits the bundle.
 
-| Instruction                       | Compute    | Transaction size |
-| --------------------------------- | ---------- | ---------------- |
-| `execute_pq`: SOL transfer + memo | 335,007 CU | 1,112 B          |
-| `execute_pq`: SPL token transfer  | 304,119 CU | 1,092 B          |
-| `execute` (Ed25519, before Q-Day) | 8,196 CU   | —                |
+## Verification cost
 
-## What works on devnet
+| Check | Cost | Size |
+| --- | --- | --- |
+| ML-DSA-44 verify (`0x71`) | 10,000 gas | Signature about 2.4 KB |
+| SLH-DSA-SHA2-128s verify (`0x72`) | 60,000 gas | Signature about 7.9 KB |
+| Public key on-chain | A hash | Full key is 1,312 bytes and travels with the operation |
 
-* Owner (Ed25519) runs instructions with `execute` before Q-Day
-* Falcon-signed SOL transfer plus a memo signed by the wallet
-* Falcon-signed SPL token transfer from a wallet-owned token account
-* Redirected payments, changed amounts, replays and expired requests are rejected
+The bundler has to allow a user operation large enough for a 2.4 KB signature. SLH-DSA needs a higher limit.
 
-| Program | Network | Address                                        |
-| ------- | ------- | ---------------------------------------------- |
-| `qpt`   | Devnet  | `E4cwdChwHz3bqfeLUdJcRnPSsgKBEz7mwov1qCHgEmsK` |
-| `qpt`   | Mainnet | `{{MAINNET_QPT_ADDRESS}}`                      |
+## What the BNB Chain demo already shows
 
-## Next: from the command line to the browser
+The [post-quantum wallet demo](https://www.bnbchain.org/en/blog/bsc-post-quantum-wallet-demo-how-a-quantum-safe-transfer-works) does this on a BSC node with the precompiles:
 
-* **Relayer service.** Accepts Falcon-signed requests and pays the fee, so no terminal is needed.
-* **Browser wallet.** Creates the Falcon key and signs in the browser. Download: {{WALLET_DOWNLOAD_URL}}
-* **Behind a name.** Every [Quantum ID](quantum-id.md) comes with a nexq Wallet.
+* The keypair is generated locally. The private key stays in the browser.
+* The address is predicted with CREATE2, then funded.
+* The first user operation deploys the account and proves the signature.
+* A later user operation sends value. Only the ML-DSA-44 signature can do that.
 
-## Related
-
-[nexq Vault](vault.md) · [Quantum ID](quantum-id.md) · [All products](README.md)
+nexq's own factory is not deployed. When it is, the address will be published on [Contracts and addresses](contracts-and-addresses.md).

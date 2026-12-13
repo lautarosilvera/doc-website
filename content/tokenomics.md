@@ -10,7 +10,11 @@ agentTools:
 
 ## $NEXQ
 
-The token of the nexq ecosystem: a Token-2022 token on Solana with a fixed supply of 1 billion, used across nexq's quantum products.
+The token of the nexq ecosystem: a BEP-20 on BNB Smart Chain with a fixed supply of 1 billion, used across nexq's quantum products.
+
+The BSC mint is **not deployed**. The site shows "Coming soon" until a `0x` address is placed in `backend/ca.txt`.
+
+The previous Solana Token-2022 mint was `HuNvBLyLx2CTyGpYcm7f1xSNnzWQVsy6hU9N7NY4pump`. That is not the BSC token.
 
 ## Details
 
@@ -18,24 +22,17 @@ The token of the nexq ecosystem: a Token-2022 token on Solana with a fixed suppl
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Token name   | nexq                                                                                                                                                               |
 | Symbol       | $NEXQ                                                                                                                                                              |
-| Chain        | Solana (Token-2022)                                                                                                                                                |
+| Chain        | BNB Smart Chain (BEP-20)                                                                                                                                           |
 | Total supply | 1,000,000,000                                                                                                                                                      |
 | Decimals     | 6                                                                                                                                                                  |
 | Pool fee     | 2%                                                                                                                                                                 |
-| **LP lock**  | **Locked for 2 years on [Streamflow](https://streamflow.finance)**                                                                                                 |
-| **Vesting**  | **Linear unlocks after TGE via [Streamflow](https://streamflow.finance), per the allocation table below. More details on the [Solrocket page](\{\{PRESALE_URL}})** |
-| Mint address | `{{TOKEN_MINT_ADDRESS}}`                                                                                                                                           |
+| **LP lock**  | **2 years on [PinkSale](https://www.pinksale.finance) once the pool exists.** |
+| **Vesting**  | **Linear unlocks after TGE on [PinkSale](https://www.pinksale.finance), per the allocation table below.** |
+| Mint address | Not deployed                                                                                                                                                       |
 
 ## Where $NEXQ launches
 
-| Launchpad                                          | DEX                                               |
-| -------------------------------------------------- | ------------------------------------------------- |
-|                                                    | ![Raydium](\{\{RAYDIUM_LOGO_URL}})                |
-| **Solrocket**                                      | **Raydium**                                       |
-| The $NEXQ presale runs on the Solrocket launchpad. | The official $NEXQ launch and trading on Raydium. |
-| Presale link: {{PRESALE_URL}}                      | Pool link: {{RAYDIUM_POOL_URL}}                   |
-| Presale date: {{PRESALE_DATE}}                     | Launch date: {{LAUNCH_DATE}}                      |
-| Presale price: {{PRESALE_PRICE}}                   | Listing price: {{LAUNCH_PRICE}}                   |
+The BEP-20 is not deployed, so nothing is listed yet. The launch venues are [Flap](https://flap.sh) and [Four.meme](https://four.meme). Liquidity is locked for 2 years on [PinkSale](https://www.pinksale.finance).
 
 ## Allocation: 1,000,000,000 $NEXQ
 
@@ -44,7 +41,7 @@ The token of the nexq ecosystem: a Token-2022 token on Solana with a fixed suppl
 | 15%      | 150,000,000       | 100% | Airdropped before launch                      |
 | 10%      | 100,000,000       | 25%  | 6 months linear                               |
 | 12%      | 120,000,000       | 0%   | 6 months linear                               |
-| 10%      | 100,000,000       | 100% | In pool (LP locked for 2 years on Streamflow) |
+| 10%      | 100,000,000       | 100% | In pool (LP locked for 2 years on PinkSale) |
 | 15%      | 150,000,000       | 100% | Burned at TGE                                 |
 | 10%      | 100,000,000       | 25%  | 10 months linear                              |
 | 10%      | 100,000,000       | 50%  | 6 months linear, weekly                       |
@@ -58,14 +55,14 @@ $NEXQ runs through every nexq product: creating vaults, launching tokens, regist
 
 | Use case                          | Product                                                                   | What it does                                                                                                              |
 | --------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Create vaults**                 | [nexq Vault](products/vault.md) · [nexq Multisig](products/multisig.md)   | Opening a Falcon-512 vault or a post-quantum multisig treasury uses $NEXQ.                                                |
-| **Post-quantum token launches**   | Launches                                                                  | Launch new tokens on Token-2022 with their mint and treasury held in a nexq Vault. Projects need to hold $NEXQ to launch. |
+| **Create vaults**                 | [nexq Vault](nexq-vault.md) · [nexq Multisig](nexq-multisig.md)   | Opening an ML-DSA-44 vault or a post-quantum multisig treasury uses $NEXQ.                                                 |
+| **Post-quantum token launches**   | Launches                                                                  | Launch new BEP-20 tokens with their mint and treasury held in a nexq Vault. Projects need to hold $NEXQ to launch.         |
 | **Buyback and burn**              | [All products](products/README.md)                                        | A share of revenue from nexq's quantum products buys back $NEXQ and burns it.                                             |
 | **Quantum IDs**                   | [Quantum ID](products/quantum-id.md)                                      | Register and renew .quantum and .pqc names, each seeded via a real QPU.                                                   |
-| **Run QPU jobs**                  | [Quantum Gateway](products/gateway.md)                                    | Pay for circuits on real quantum computers, with results checked on Solana by solana-qsim.                                |
+| **Run QPU jobs**                  | [Quantum Gateway](quantum-gateway.md)                                    | Pay for circuits on real quantum computers, with results checked on BSC by qsim.                                          |
 | **Oracle staking**                | [nexq RNG](products/rng.md)                                               | Randomness providers stake $NEXQ as collateral and can be slashed for bad or missing reveals.                             |
 | **Staking**                       | $NEXQ                                                                     | Stake $NEXQ and earn rewards from nexq's quantum products.                                                                |
-| **Wallet and messaging features** | [nexq Wallet](products/wallet.md) · [nexq Messages](products/messages.md) | Lower fees on relayer-paid Falcon transactions and post-quantum messaging for holders.                                    |
+| **Wallet and messaging features** | [nexq Wallet](nexq-wallet.md) · [nexq Messages](nexq-messages.md) | Lower fees on bundler-paid ML-DSA-44 transactions and post-quantum messaging for holders.                                 |
 
 | Parameter                         | Value                          |
 | --------------------------------- | ------------------------------ |
@@ -75,6 +72,6 @@ $NEXQ runs through every nexq product: creating vaults, launching tokens, regist
 
 ## How $NEXQ comes to market
 
-Presale on Solrocket, then the official launch on Raydium with the liquidity pool locked for 2 years on Streamflow, CMC and CoinGecko listings and staking. The full plan is on the [roadmap](roadmap.md).
+Launch on Flap and Four.meme, lock liquidity for 2 years on PinkSale, then CMC and CoinGecko listings and staking. The mint is not deployed, so none of that is live. The full plan is on the [roadmap](roadmap.md).
 
 <br />
